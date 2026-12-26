@@ -5,6 +5,9 @@
   const CATEGORIES = [
     'All',
     'Burgers',
+    'South Indian',
+    'North Indian',
+    'High-Protein',
     'Breakfast',
     'Street Snacks',
     'Mains & Rice',
@@ -16,6 +19,9 @@
   ];
   const CATEGORY_EMOJIS = {
     'Burgers': '🍔',
+    'South Indian': '🥞',
+    'North Indian': '🥘',
+    'High-Protein': '🥗',
     'Breakfast': '🥣',
     'Street Snacks': '🌶️',
     'Mains & Rice': '🍛',

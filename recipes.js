@@ -1608,6 +1608,779 @@ const RECIPES = [
         timerSeconds: 120
       }
     ]
+  },
+  // --- 5. South Indian Pack ---
+  {
+    id: 'masala-dosa-aloo',
+    title: 'Masala Dosa (with Aloo Filling)',
+    category: 'South Indian',
+    isVeg: true,
+    prepTime: 25,
+    difficulty: 'Medium',
+    emoji: '🥞',
+    tagline: 'Crisp golden fermented dosa crepe stuffed with spiced potato-onion bhaji.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use 1/2 green chilli and mild ginger in the potato masala.',
+      medium: 'Classic Udupi style with mustard, curry leaves, green chilli, and turmeric.',
+      spicy: 'Spread spicy red garlic chutney inside the dosa before adding the aloo masala.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Dosa & Roasting',
+        items: [
+          { id: 'mda-batter', name: 'Fermented dosa batter', qty: 300, unit: 'ml' },
+          { id: 'mda-ghee', name: 'Ghee or oil for roasting', qty: 2, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Aloo Masala Filling',
+        items: [
+          { id: 'mda-potato', name: 'Boiled & roughly mashed potatoes', qty: 250, unit: 'g' },
+          { id: 'mda-onion', name: 'Thinly sliced onion', qty: 1, unit: 'medium' },
+          { id: 'mda-tadka', name: 'Mustard seeds, chana dal & curry leaves', qty: 1.5, unit: 'tsp' },
+          { id: 'mda-chilli', name: 'Chopped green chillies & grated ginger', qty: 1.5, unit: 'tsp', spiceSensitive: true },
+          { id: 'mda-turmeric', name: 'Turmeric powder', qty: 0.5, unit: 'tsp' },
+          { id: 'mda-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Temper Spices & Sauté Onions',
+        instruction: 'Heat 1 tbsp oil in a pan. Crackle mustard seeds, chana dal, curry leaves, green chillies, and ginger. Add sliced onions and sauté for 3 minutes until soft.',
+        timerSeconds: 180
+      },
+      {
+        title: 'Fold in Potatoes & Turmeric',
+        instruction: 'Add turmeric, salt, 2 tbsp water, and mashed potatoes. Mix well and cook for 2 minutes until warm and aromatic.',
+        timerSeconds: 120
+      },
+      {
+        title: 'Spread & Crisp the Dosa',
+        instruction: 'Heat a flat tawa, sprinkle water and wipe clean. Pour a ladle of batter in the center and spiral outward thinly. Drizzle ghee around edges and cook for 2 minutes until golden brown.',
+        timerSeconds: 120,
+        tip: 'Keep tawa medium-hot—if too hot, batter won’t spread smoothly.'
+      },
+      {
+        title: 'Stuff & Fold Crisp',
+        instruction: 'Place 2 tbsp aloo masala in the center, fold the dosa into a crisp roll or triangle, and serve hot with coconut chutney and sambhar!'
+      }
+    ]
+  },
+  {
+    id: 'instant-rava-idli',
+    title: 'Rava Idli (Instant)',
+    category: 'South Indian',
+    isVeg: true,
+    prepTime: 20,
+    difficulty: 'Easy',
+    emoji: '⚪',
+    tagline: 'Soft, spongy steamed semolina idlis tempered with mustard, cashews, and curry leaves.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Skip green chilli and use grated carrot + coriander.',
+      medium: 'Classic MTR-style tempering with 1 green chilli and ginger.',
+      spicy: 'Add 2 finely chopped green chillies and cracked black pepper.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Batter',
+        items: [
+          { id: 'iri-rava', name: 'Fine rava / sooji (semolina)', qty: 150, unit: 'g' },
+          { id: 'iri-curd', name: 'Fresh sour curd (dahi)', qty: 150, unit: 'ml' },
+          { id: 'iri-water', name: 'Water (to adjust consistency)', qty: 80, unit: 'ml' },
+          { id: 'iri-eno', name: 'Eno fruit salt (or baking soda)', qty: 1, unit: 'tsp' },
+          { id: 'iri-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      },
+      {
+        groupName: 'Tempering & Veggies',
+        items: [
+          { id: 'iri-ghee', name: 'Ghee or oil', qty: 1.5, unit: 'tbsp' },
+          { id: 'iri-tadka', name: 'Mustard seeds, urad dal, cashews & curry leaves', qty: 2, unit: 'tsp' },
+          { id: 'iri-chilli', name: 'Finely chopped green chilli & grated ginger', qty: 1, unit: 'tsp', spiceSensitive: true },
+          { id: 'iri-carrot', name: 'Grated carrot & fresh coriander', qty: 3, unit: 'tbsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Roast Rava in Tempering',
+        instruction: 'Heat ghee in a pan, crackle mustard seeds, urad dal, cashews, curry leaves, chilli, and ginger. Add rava and roast on low for 3 minutes until fragrant (don’t brown).',
+        timerSeconds: 180
+      },
+      {
+        title: 'Soak Batter in Curd',
+        instruction: 'Cool slightly, then mix roasted rava with curd, grated carrot, coriander, salt, and water into a thick idli batter. Rest for 10 minutes.',
+        timerSeconds: 600
+      },
+      {
+        title: 'Activate Eno & Steam Idlis',
+        instruction: 'Grease idli moulds. Stir Eno gently into the batter until frothy, pour immediately into moulds, and steam on medium-high for 10 minutes.',
+        timerSeconds: 600,
+        tip: 'Insert a toothpick to check—it should come out clean!'
+      }
+    ]
+  },
+  {
+    id: 'vegetable-rava-upma',
+    title: 'Upma (Vegetable Rava Upma)',
+    category: 'South Indian',
+    isVeg: true,
+    prepTime: 18,
+    difficulty: 'Easy',
+    emoji: '🥣',
+    tagline: 'Fluffy, comforting roasted sooji breakfast loaded with crunchy veggies and ghee tadka.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use 1/2 green chilli and sweet green peas.',
+      medium: 'Balanced South Indian style with 1 slit green chilli and ginger.',
+      spicy: 'Add 2 green chillies and a pinch of black pepper.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Upma Base',
+        items: [
+          { id: 'vru-rava', name: 'Bombay rava / sooji', qty: 120, unit: 'g' },
+          { id: 'vru-water', name: 'Hot boiling water', qty: 320, unit: 'ml' },
+          { id: 'vru-ghee', name: 'Ghee or oil', qty: 2, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Tadka & Veggies',
+        items: [
+          { id: 'vru-tadka', name: 'Mustard seeds, urad dal, chana dal & curry leaves', qty: 2, unit: 'tsp' },
+          { id: 'vru-onion', name: 'Finely chopped onion', qty: 1, unit: 'medium' },
+          { id: 'vru-veggies', name: 'Finely diced carrot & green peas', qty: 80, unit: 'g' },
+          { id: 'vru-chilli', name: 'Slit green chilli & chopped ginger', qty: 1, unit: 'tsp', spiceSensitive: true },
+          { id: 'vru-lemon', name: 'Lemon juice & coriander', qty: 1, unit: 'tbsp' },
+          { id: 'vru-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Dry Roast the Rava',
+        instruction: 'Dry roast rava in a kadai on medium-low for 3 minutes until aromatic and free-flowing. Transfer to a plate.',
+        timerSeconds: 180
+      },
+      {
+        title: 'Temper & Sauté Veggies',
+        instruction: 'Heat ghee in the kadai. Crackle mustard seeds, dals, curry leaves, chilli, and ginger. Sauté onions for 2 minutes, then add carrots and peas for 2 minutes.',
+        timerSeconds: 240
+      },
+      {
+        title: 'Boil Water & Fold Rava',
+        instruction: 'Pour in hot water and salt; bring to a rolling boil. Lower heat, slowly pour roasted rava in a thin stream while stirring continuously to avoid lumps. Cover and steam for 2 minutes, then finish with lemon juice!',
+        timerSeconds: 120
+      }
+    ]
+  },
+  {
+    id: 'south-indian-lemon-rice',
+    title: 'Lemon Rice (South Indian Style)',
+    category: 'South Indian',
+    isVeg: true,
+    prepTime: 15,
+    difficulty: 'Easy',
+    emoji: '🍋',
+    tagline: 'Bright, zesty turmeric rice tempered with crunchy peanuts, curry leaves, and fresh lemon.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use 1 dried red chilli and skip green chillies.',
+      medium: 'Classic chitranna balance with 1 green chilli and 1 dried red chilli.',
+      spicy: 'Double the green chillies and add extra black pepper.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Rice',
+        items: [
+          { id: 'slr-rice', name: 'Cooked & cooled sona masoori / basmati rice', qty: 300, unit: 'g' },
+          { id: 'slr-lemon', name: 'Fresh lemon juice', qty: 2.5, unit: 'tbsp' },
+          { id: 'slr-turmeric', name: 'Turmeric powder', qty: 0.5, unit: 'tsp' }
+        ]
+      },
+      {
+        groupName: 'Tadka',
+        items: [
+          { id: 'slr-oil', name: 'Sesame or cooking oil', qty: 2, unit: 'tbsp' },
+          { id: 'slr-peanuts', name: 'Raw peanuts', qty: 3, unit: 'tbsp' },
+          { id: 'slr-tadka', name: 'Mustard seeds, chana dal, urad dal & hing', qty: 2, unit: 'tsp' },
+          { id: 'slr-chilli', name: 'Green chillies, dried red chilli & curry leaves', qty: 2, unit: 'pcs', spiceSensitive: true },
+          { id: 'slr-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Roast Peanuts & Crackle Tadka',
+        instruction: 'Heat oil in a pan. Fry peanuts for 2 minutes until crisp, then add mustard seeds, chana dal, urad dal, hing, curry leaves, green chillies, and dried red chilli.',
+        timerSeconds: 120
+      },
+      {
+        title: 'Bloom Turmeric & Toss Rice',
+        instruction: 'Turn heat to low, add turmeric and salt. Gently fold in cooled cooked rice until evenly golden.',
+        tip: 'Turn off the flame before adding lemon juice so it stays bright and never turns bitter.'
+      },
+      {
+        title: 'Finish with Fresh Lemon Juice',
+        instruction: 'Switch off the stove, pour fresh lemon juice over the warm rice, toss gently with coriander, and serve!'
+      }
+    ]
+  },
+  {
+    id: 'quick-home-sambhar',
+    title: 'Sambhar (Quick Home Style)',
+    category: 'South Indian',
+    isVeg: true,
+    prepTime: 25,
+    difficulty: 'Easy',
+    emoji: '🍲',
+    tagline: 'Tangy, aromatic lentil-vegetable stew simmered with tamarind and sambar powder.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use 1.5 tsp mild sambar powder and a small piece of jaggery.',
+      medium: 'Classic tangy-savory tiffin sambar with tamarind and 2 tsp sambar powder.',
+      spicy: 'Add 1/2 tsp red chilli powder and 2 dried red chillies in the tadka.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Dal & Veggies',
+        items: [
+          { id: 'qhs-dal', name: 'Toor dal (cooked & mashed)', qty: 100, unit: 'g' },
+          { id: 'qhs-veggies', name: 'Chopped drumstick, carrot & shallots/onion', qty: 150, unit: 'g' },
+          { id: 'qhs-tomato', name: 'Chopped tomato', qty: 1, unit: 'medium' }
+        ]
+      },
+      {
+        groupName: 'Tamarind & Tadka',
+        items: [
+          { id: 'qhs-tamarind', name: 'Tamarind pulp (imli water)', qty: 3, unit: 'tbsp' },
+          { id: 'qhs-sambar', name: 'Sambar powder + turmeric', qty: 2.5, unit: 'tsp', spiceSensitive: true },
+          { id: 'qhs-jaggery', name: 'Jaggery (gur) - optional', qty: 1, unit: 'tsp' },
+          { id: 'qhs-oil', name: 'Oil + mustard seeds + curry leaves + hing', qty: 1.5, unit: 'tbsp' },
+          { id: 'qhs-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Simmer Veggies in Tamarind Water',
+        instruction: 'In a pot, boil chopped veggies, tomato, tamarind pulp, turmeric, sambar powder, salt, and 1.5 cups water for 8 minutes until veggies are tender.',
+        timerSeconds: 480
+      },
+      {
+        title: 'Whisk in Cooked Toor Dal',
+        instruction: 'Pour in mashed toor dal and jaggery; simmer for 4 minutes so all flavors meld smoothly.',
+        timerSeconds: 240
+      },
+      {
+        title: 'Add Sizzling Mustard Tadka',
+        instruction: 'Heat oil in a tadka pan, crackle mustard seeds, dried red chilli, hing, and curry leaves. Pour over hot sambhar and serve with idli or dosa!'
+      }
+    ]
+  },
+  // --- 6. North Indian Classics Pack ---
+  {
+    id: 'rajma-masala',
+    title: 'Rajma Masala',
+    category: 'North Indian',
+    isVeg: true,
+    prepTime: 35,
+    difficulty: 'Medium',
+    emoji: '🫘',
+    tagline: 'Rich, slow-simmered Punjabi red kidney bean curry in thick onion-tomato masala.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use Kashmiri red chilli powder and finish with 1 tsp butter.',
+      medium: 'Classic Jammu/Punjabi style with ginger, garlic, coriander, and garam masala.',
+      spicy: 'Add 2 slit green chillies and extra red chilli powder.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Rajma',
+        items: [
+          { id: 'rm-rajma', name: 'Boiled red kidney beans (rajma) with stock', qty: 250, unit: 'g' },
+          { id: 'rm-ghee', name: 'Ghee or oil', qty: 2, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Masala Gravy',
+        items: [
+          { id: 'rm-onion', name: 'Finely chopped onions', qty: 2, unit: 'medium' },
+          { id: 'rm-tomato', name: 'Pureed ripe tomatoes', qty: 200, unit: 'g' },
+          { id: 'rm-ginger', name: 'Ginger-garlic paste', qty: 1, unit: 'tbsp' },
+          { id: 'rm-spices', name: 'Coriander, Kashmiri chilli & garam masala', qty: 2.5, unit: 'tsp', spiceSensitive: true },
+          { id: 'rm-kasuri', name: 'Kasuri methi & fresh coriander', qty: 1, unit: 'tbsp' },
+          { id: 'rm-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Brown Onions Deeply',
+        instruction: 'Heat ghee/oil in a kadai. Add jeera and finely chopped onions; sauté for 6 minutes until golden-brown.',
+        timerSeconds: 360
+      },
+      {
+        title: 'Bhuno Tomato-Spice Masala',
+        instruction: 'Add ginger-garlic paste for 1 minute, then tomato puree, coriander powder, chilli powder, and salt. Cook for 5 minutes until thick and glossy.',
+        timerSeconds: 300
+      },
+      {
+        title: 'Simmer Rajma Until Creamy',
+        instruction: 'Add boiled rajma along with its cooking water. Mash a few beans against the pot side for creamy thickness and simmer on low for 10 minutes. Finish with garam masala, kasuri methi, and coriander!',
+        timerSeconds: 600,
+        tip: 'Serve piping hot over steamed jeera rice with sliced onion rings.'
+      }
+    ]
+  },
+  {
+    id: 'kadhai-paneer',
+    title: 'Kadhai Paneer',
+    category: 'North Indian',
+    isVeg: true,
+    prepTime: 25,
+    difficulty: 'Medium',
+    emoji: '🥘',
+    tagline: 'Smoky dhaba-style paneer & crisp bell peppers tossed in freshly pounded kadhai masala.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use Kashmiri chilli and fewer black peppercorns in the kadhai masala.',
+      medium: 'Classic smoky dhaba balance of roasted coriander seeds and dried chillies.',
+      spicy: 'Add 2 slit green chillies and extra crushed red chillies.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Paneer & Peppers',
+        items: [
+          { id: 'kp-paneer', name: 'Paneer cubes', qty: 200, unit: 'g' },
+          { id: 'kp-peppers', name: 'Cubed capsicum & onion petals', qty: 120, unit: 'g' },
+          { id: 'kp-oil', name: 'Oil + butter', qty: 2, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Kadhai Masala & Gravy',
+        items: [
+          { id: 'kp-kadhai', name: 'Coarsely crushed coriander seeds + jeera + red chilli', qty: 2, unit: 'tsp', spiceSensitive: true },
+          { id: 'kp-onion', name: 'Finely chopped onion', qty: 1, unit: 'medium' },
+          { id: 'kp-tomato', name: 'Finely chopped or pureed tomatoes', qty: 180, unit: 'g' },
+          { id: 'kp-ginger', name: 'Ginger-garlic paste + ginger juliennes', qty: 1, unit: 'tbsp' },
+          { id: 'kp-kasuri', name: 'Kasuri methi & garam masala', qty: 1, unit: 'tsp' },
+          { id: 'kp-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Sear Paneer & Crunchy Peppers',
+        instruction: 'In 1 tsp oil, stir-fry cubed capsicum, onion petals, and paneer cubes on high heat for 2 minutes until lightly blistered. Set aside.',
+        timerSeconds: 120
+      },
+      {
+        title: 'Cook Onion-Tomato Kadhai Base',
+        instruction: 'In remaining oil-butter, sauté chopped onion and ginger-garlic for 3 minutes. Add tomatoes, crushed kadhai masala, and salt; cook for 5 minutes until oil separates.',
+        timerSeconds: 300
+      },
+      {
+        title: 'Toss Paneer & Finish',
+        instruction: 'Add 1/4 cup warm water, seared paneer, peppers, garam masala, and crushed kasuri methi. Toss for 2 minutes and garnish with ginger juliennes!',
+        timerSeconds: 120
+      }
+    ]
+  },
+  {
+    id: 'aloo-gobhi',
+    title: 'Aloo Gobhi',
+    category: 'North Indian',
+    isVeg: true,
+    prepTime: 25,
+    difficulty: 'Easy',
+    emoji: '🥦',
+    tagline: 'Homestyle dry-roasted cauliflower florets and golden potatoes with turmeric & ginger.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use mild Kashmiri chilli and amchur for gentle tang.',
+      medium: 'Classic Punjabi style with ginger juliennes, jeera, and coriander.',
+      spicy: 'Add 2 slit green chillies and 1/2 tsp extra red chilli powder.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Veggies',
+        items: [
+          { id: 'ag-gobhi', name: 'Cauliflower florets (gobhi)', qty: 250, unit: 'g' },
+          { id: 'ag-potato', name: 'Cubed potatoes', qty: 150, unit: 'g' },
+          { id: 'ag-oil', name: 'Mustard or cooking oil', qty: 2.5, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Spices',
+        items: [
+          { id: 'ag-jeera', name: 'Cumin seeds (jeera) & hing', qty: 1, unit: 'tsp' },
+          { id: 'ag-ginger', name: 'Grated ginger & green chilli', qty: 1.5, unit: 'tsp', spiceSensitive: true },
+          { id: 'ag-tomato', name: 'Chopped tomato', qty: 1, unit: 'medium' },
+          { id: 'ag-spices', name: 'Turmeric, coriander, chilli & amchur', qty: 2, unit: 'tsp', spiceSensitive: true },
+          { id: 'ag-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Temper & Sear Potatoes + Gobhi',
+        instruction: 'Heat oil in a heavy kadai. Crackle jeera, hing, ginger, and green chilli. Add cubed potatoes and gobhi florets; sauté on medium for 4 minutes until edges turn golden.',
+        timerSeconds: 240
+      },
+      {
+        title: 'Steam-Cook with Spices',
+        instruction: 'Add turmeric, coriander powder, chilli powder, chopped tomato, and salt. Cover with a tight lid and cook on low for 10 minutes, tossing twice, until tender without adding water.',
+        timerSeconds: 600,
+        tip: 'Sprinkle amchur and garam masala at the very end for bright flavor.'
+      }
+    ]
+  },
+  {
+    id: 'jeera-rice',
+    title: 'Jeera Rice',
+    category: 'North Indian',
+    isVeg: true,
+    prepTime: 20,
+    difficulty: 'Easy',
+    emoji: '🍚',
+    tagline: 'Fluffy, fragrant basmati rice tempered in pure ghee with roasted cumin and bay leaf.',
+    baseServings: 2,
+    hasSpiceToggle: false,
+    ingredientGroups: [
+      {
+        groupName: 'Rice & Tempering',
+        items: [
+          { id: 'jr-rice', name: 'Aged basmati rice (soaked 20 mins)', qty: 180, unit: 'g' },
+          { id: 'jr-water', name: 'Hot water', qty: 320, unit: 'ml' },
+          { id: 'jr-ghee', name: 'Pure ghee', qty: 1.5, unit: 'tbsp' },
+          { id: 'jr-jeera', name: 'Cumin seeds (jeera)', qty: 1.5, unit: 'tsp' },
+          { id: 'jr-whole', name: 'Bay leaf, 2 cloves & 1 green cardamom', qty: 1, unit: 'set' },
+          { id: 'jr-coriander', name: 'Freshly chopped coriander', qty: 2, unit: 'tbsp' },
+          { id: 'jr-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Crackle Jeera in Ghee',
+        instruction: 'Heat ghee in a heavy pot. Add bay leaf, cloves, cardamom, and jeera; let cumin splutter and turn aromatic (don’t burn).'
+      },
+      {
+        title: 'Sauté Soaked Rice Gently',
+        instruction: 'Drain soaked basmati rice and gently sauté in the ghee for 1 minute so every grain is coated.',
+        timerSeconds: 60
+      },
+      {
+        title: 'Simmer Covered Until Fluffy',
+        instruction: 'Pour in hot water and salt, bring to a boil, cover tightly, and cook on the lowest flame for 10 minutes. Rest 5 minutes, fluff with a fork, and garnish with coriander!',
+        timerSeconds: 600
+      }
+    ]
+  },
+  {
+    id: 'home-style-butter-chicken',
+    title: 'Butter Chicken (Home Style)',
+    category: 'North Indian',
+    isVeg: false,
+    prepTime: 40,
+    difficulty: 'Medium',
+    emoji: '🍗',
+    tagline: 'Succulent tandoori-spiced chicken simmered in velvety tomato-butter makhani gravy.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Classic sweet-creamy makhani with Kashmiri chilli and honey.',
+      medium: 'Balanced smoky paprika/chilli, ginger, and kasuri methi.',
+      spicy: 'Add 1 tsp extra red chilli powder to both marinade and gravy.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Chicken Marinade',
+        items: [
+          { id: 'hbc-chicken', name: 'Boneless chicken thigh/breast cubes', qty: 300, unit: 'g' },
+          { id: 'hbc-curd', name: 'Hung curd (dahi) + lemon juice', qty: 3, unit: 'tbsp' },
+          { id: 'hbc-spices', name: 'Ginger-garlic, Kashmiri chilli & garam masala', qty: 2, unit: 'tsp', spiceSensitive: true }
+        ]
+      },
+      {
+        groupName: 'Makhani Gravy',
+        items: [
+          { id: 'hbc-tomato', name: 'Ripe tomatoes (roughly chopped)', qty: 250, unit: 'g' },
+          { id: 'hbc-cashew', name: 'Cashews (kaju)', qty: 10, unit: 'pcs' },
+          { id: 'hbc-butter', name: 'Butter', qty: 3, unit: 'tbsp' },
+          { id: 'hbc-cream', name: 'Fresh cream (or malai)', qty: 2, unit: 'tbsp' },
+          { id: 'hbc-kasuri', name: 'Crushed kasuri methi + 1 tsp honey/sugar', qty: 1, unit: 'tbsp' },
+          { id: 'hbc-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Marinate & Pan-Sear Chicken',
+        instruction: 'Coat chicken cubes with curd, lemon juice, spices, and salt. Sear in 1 tbsp butter on medium-high for 5 minutes until lightly charred and cooked through. Set aside.',
+        timerSeconds: 300
+      },
+      {
+        title: 'Simmer & Blend Makhani Base',
+        instruction: 'In the same pan, simmer tomatoes, cashews, 1 tbsp butter, and 1/2 cup water for 6 minutes until soft. Cool slightly and blend into a silky puree.',
+        timerSeconds: 360
+      },
+      {
+        title: 'Simmer Chicken in Butter Gravy',
+        instruction: 'Melt remaining butter, pour in tomato puree, seared chicken, honey, crushed kasuri methi, and salt. Simmer for 4 minutes, swirl in fresh cream, and serve with naan!',
+        timerSeconds: 240
+      }
+    ]
+  },
+  // --- 7. Fitness / High-Protein Pack ---
+  {
+    id: 'high-protein-besan-chilla',
+    title: 'High-Protein Besan Chilla (Paneer Stuffed)',
+    category: 'High-Protein',
+    isVeg: true,
+    prepTime: 18,
+    difficulty: 'Easy',
+    emoji: '🥙',
+    tagline: 'Savory protein-packed chickpea flour crepes stuffed with spiced paneer & herbs.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Skip green chilli and season with ajwain and black pepper.',
+      medium: 'Classic style with green chilli, ginger, and chaat masala.',
+      spicy: 'Add extra green chillies and red chilli flakes to the paneer stuffing.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Besan Batter',
+        items: [
+          { id: 'hpbc-besan', name: 'Chickpea flour (besan)', qty: 120, unit: 'g' },
+          { id: 'hpbc-water', name: 'Water', qty: 160, unit: 'ml' },
+          { id: 'hpbc-ajwain', name: 'Ajwain, turmeric & chopped coriander', qty: 1.5, unit: 'tsp' },
+          { id: 'hpbc-oil', name: 'Oil/ghee for cooking', qty: 1, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Paneer Stuffing',
+        items: [
+          { id: 'hpbc-paneer', name: 'Crumbled low-fat paneer', qty: 150, unit: 'g' },
+          { id: 'hpbc-onion', name: 'Finely chopped onion, tomato & green chilli', qty: 4, unit: 'tbsp', spiceSensitive: true },
+          { id: 'hpbc-chaat', name: 'Chaat masala & black pepper', qty: 1, unit: 'tsp' },
+          { id: 'hpbc-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Whisk Smooth Besan Batter',
+        instruction: 'Whisk besan, ajwain, turmeric, coriander, salt, and water into a smooth, lump-free pouring batter. Rest 5 minutes.',
+        timerSeconds: 300
+      },
+      {
+        title: 'Mix Paneer Filling',
+        instruction: 'Toss crumbled paneer with finely chopped onion, tomato, green chilli, chaat masala, black pepper, and a pinch of salt.'
+      },
+      {
+        title: 'Cook & Stuff Chillas',
+        instruction: 'Spread a ladle of batter onto a lightly greased hot tawa. Cook for 2 minutes until golden underneath, flip, cook 1 minute, add paneer stuffing, fold in half, and serve with green chutney!',
+        timerSeconds: 180
+      }
+    ]
+  },
+  {
+    id: 'boiled-egg-sprouts-salad',
+    title: 'Boiled Egg & Sprouts Salad Bowl',
+    category: 'High-Protein',
+    isVeg: false,
+    prepTime: 12,
+    difficulty: 'Easy',
+    emoji: '🥗',
+    tagline: 'Crunchy moong sprouts, protein-rich boiled eggs, and zesty lemon-chaat dressing.',
+    baseServings: 1,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Season with lemon juice, black salt, and mild black pepper.',
+      medium: 'Classic Indian chaat-style dressing with roasted jeera & black pepper.',
+      spicy: 'Add finely chopped green chilli and extra red chilli flakes.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Protein & Crunch',
+        items: [
+          { id: 'bes-eggs', name: 'Hard-boiled eggs (quartered)', qty: 3, unit: 'pcs' },
+          { id: 'bes-sprouts', name: 'Steamed or raw moong sprouts', qty: 100, unit: 'g' },
+          { id: 'bes-veggies', name: 'Diced cucumber, onion & tomato', qty: 100, unit: 'g' }
+        ]
+      },
+      {
+        groupName: 'Zesty Dressing',
+        items: [
+          { id: 'bes-lemon', name: 'Fresh lemon juice', qty: 1.5, unit: 'tbsp' },
+          { id: 'bes-spices', name: 'Roasted jeera, chaat masala & black pepper', qty: 1, unit: 'tsp', spiceSensitive: true },
+          { id: 'bes-coriander', name: 'Fresh coriander leaves', qty: 2, unit: 'tbsp' },
+          { id: 'bes-salt', name: 'Black salt (kala namak)', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Steam Sprouts Briefly (Optional)',
+        instruction: 'For easier digestion, microwave or steam moong sprouts for 2 minutes with a splash of water, then cool slightly.',
+        timerSeconds: 120
+      },
+      {
+        title: 'Toss Bowl & Serve Fresh',
+        instruction: 'In a bowl, toss sprouts, diced cucumber, onion, tomato, lemon juice, chaat masala, jeera powder, pepper, black salt, and coriander. Top with quartered boiled eggs and enjoy!'
+      }
+    ]
+  },
+  {
+    id: 'grilled-tikka-protein-wrap',
+    title: 'Grilled Chicken / Paneer Tikka Wrap',
+    category: 'High-Protein',
+    isVeg: false,
+    prepTime: 22,
+    difficulty: 'Medium',
+    emoji: '🌯',
+    tagline: 'Charred tandoori chicken or paneer rolled in whole-wheat roti with crunchy slaw & mint curd.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use Kashmiri chilli and mild chaat masala in the tikka marinade.',
+      medium: 'Classic smoky tandoori spice with ginger-garlic and mint curd.',
+      spicy: 'Add extra red chilli powder and sliced green chillies inside the wrap.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Tikka Filling',
+        items: [
+          { id: 'gtw-protein', name: 'Chicken breast strips or paneer cubes', qty: 250, unit: 'g' },
+          { id: 'gtw-curd', name: 'Thick curd (dahi) + lemon juice', qty: 3, unit: 'tbsp' },
+          { id: 'gtw-spices', name: 'Ginger-garlic, tandoori/garam masala & chilli', qty: 2, unit: 'tsp', spiceSensitive: true },
+          { id: 'gtw-oil', name: 'Olive oil or ghee (for searing)', qty: 1, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Wrap & Mint Curd',
+        items: [
+          { id: 'gtw-roti', name: 'Whole wheat rotis or tortillas', qty: 2, unit: 'pcs' },
+          { id: 'gtw-slaw', name: 'Shredded cabbage, onion rings & capsicum', qty: 80, unit: 'g' },
+          { id: 'gtw-mint', name: 'Mint chutney mixed with 2 tbsp curd', qty: 3, unit: 'tbsp' },
+          { id: 'gtw-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Marinate & Grill Tikka',
+        instruction: 'Toss chicken strips or paneer with curd, lemon juice, ginger-garlic, tandoori spices, and salt. Sear on a hot grill pan with oil for 5 minutes until charred and cooked through.',
+        timerSeconds: 300
+      },
+      {
+        title: 'Warm Rotis & Assemble',
+        instruction: 'Warm whole-wheat rotis on the tawa for 30 seconds. Spread mint-curd sauce, layer crunchy slaw and hot tikka pieces, roll tightly, and toast seam-side down for 1 minute!',
+        timerSeconds: 60
+      }
+    ]
+  },
+  {
+    id: 'oats-peanut-butter-smoothie',
+    title: 'Oats & Peanut Butter Protein Smoothie',
+    category: 'High-Protein',
+    isVeg: true,
+    prepTime: 5,
+    difficulty: 'Easy',
+    emoji: '🥤',
+    tagline: 'Creamy, sustained-energy post-workout shake with rolled oats, banana, and peanut butter.',
+    baseServings: 1,
+    hasSpiceToggle: false,
+    ingredientGroups: [
+      {
+        groupName: 'Smoothie Blend',
+        items: [
+          { id: 'opb-oats', name: 'Rolled or instant oats', qty: 35, unit: 'g' },
+          { id: 'opb-pb', name: 'Unsweetened peanut butter', qty: 2, unit: 'tbsp' },
+          { id: 'opb-banana', name: 'Ripe banana (frozen or fresh)', qty: 1, unit: 'medium' },
+          { id: 'opb-milk', name: 'Chilled milk (or soy/almond milk)', qty: 250, unit: 'ml' },
+          { id: 'opb-cocoa', name: 'Cocoa powder or cinnamon (optional)', qty: 1, unit: 'tsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Pulse Oats Fine First',
+        instruction: 'Add dry oats to the blender and pulse for 10 seconds into a fine powder so the smoothie blends silky-smooth.'
+      },
+      {
+        title: 'Blend All Ingredients',
+        instruction: 'Add banana, peanut butter, chilled milk, cocoa/cinnamon, and a few ice cubes. Blend on high for 40 seconds until thick and creamy!',
+        timerSeconds: 40
+      }
+    ]
+  },
+  {
+    id: 'balanced-moong-dal-khichdi',
+    title: 'Moong Dal Khichdi (Light & Balanced)',
+    category: 'High-Protein',
+    isVeg: true,
+    prepTime: 25,
+    difficulty: 'Easy',
+    emoji: '🍲',
+    tagline: 'Gentle, gut-friendly one-pot protein meal of yellow moong dal, rice, and veggies.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Soothing jeera-hing-ginger flavor without chillies.',
+      medium: 'Balanced home style with 1 slit green chilli and black pepper.',
+      spicy: 'Finish with a sizzling garlic-red-chilli ghee tadka on top.'
+    },
+    ingredientGroups: [
+      {
+        groupName: 'Dal, Rice & Veggies',
+        items: [
+          { id: 'mdk-dal', name: 'Yellow moong dal (rinsed)', qty: 100, unit: 'g' },
+          { id: 'mdk-rice', name: 'Rice (rinsed)', qty: 80, unit: 'g' },
+          { id: 'mdk-veggies', name: 'Diced carrot, peas & spinach', qty: 100, unit: 'g' },
+          { id: 'mdk-water', name: 'Water', qty: 600, unit: 'ml' }
+        ]
+      },
+      {
+        groupName: 'Tempering',
+        items: [
+          { id: 'mdk-ghee', name: 'Pure ghee', qty: 1.5, unit: 'tbsp' },
+          { id: 'mdk-jeera', name: 'Cumin seeds (jeera), hing & grated ginger', qty: 1.5, unit: 'tsp' },
+          { id: 'mdk-turmeric', name: 'Turmeric & black pepper', qty: 0.75, unit: 'tsp', spiceSensitive: true },
+          { id: 'mdk-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Temper Spices in Ghee',
+        instruction: 'Heat ghee in a pressure cooker. Crackle jeera, hing, and grated ginger for 30 seconds.'
+      },
+      {
+        title: 'Sauté Dal, Rice & Veggies',
+        instruction: 'Add rinsed moong dal, rice, diced veggies, turmeric, black pepper, and salt; stir gently for 1 minute.',
+        timerSeconds: 60
+      },
+      {
+        title: 'Pressure Cook Until Soft & Creamy',
+        instruction: 'Pour in water, close lid, and pressure cook for 3 whistles (about 10 minutes). Let pressure release naturally and serve warm with curd!',
+        timerSeconds: 600
+      }
+    ]
   }
 ];
 
@@ -1634,9 +2407,17 @@ const PANTRY_STAPLES = [
   { id: 'poha', label: 'Poha', keywords: ['poha'] },
   { id: 'atta', label: 'Atta / Flour', keywords: ['atta', 'wheat flour', 'maida'] },
   { id: 'coffee', label: 'Coffee', keywords: ['coffee'] },
-  { id: 'suji', label: 'Suji / Rava', keywords: ['suji', 'semolina', 'rava'] },
+  { id: 'suji', label: 'Rava / Sooji', keywords: ['suji', 'semolina', 'rava', 'sooji'] },
   { id: 'chole', label: 'Chole', keywords: ['chole', 'chickpea'] },
-  { id: 'fruit', label: 'Mango / Banana', keywords: ['mango', 'banana'] }
+  { id: 'fruit', label: 'Mango / Banana', keywords: ['mango', 'banana'] },
+  { id: 'rajma', label: 'Rajma', keywords: ['rajma', 'kidney bean'] },
+  { id: 'besan', label: 'Besan', keywords: ['besan', 'chickpea flour'] },
+  { id: 'oats', label: 'Oats', keywords: ['oats'] },
+  { id: 'sprouts', label: 'Sprouts', keywords: ['sprout'] },
+  { id: 'curd', label: 'Curd / Dahi', keywords: ['curd', 'dahi'] },
+  { id: 'moong', label: 'Moong Dal', keywords: ['moong'] },
+  { id: 'gobhi', label: 'Gobhi', keywords: ['gobhi', 'cauliflower'] },
+  { id: 'pb', label: 'Peanut Butter', keywords: ['peanut butter'] }
 ];
 
 /**
