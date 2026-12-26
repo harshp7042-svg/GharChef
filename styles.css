@@ -1811,3 +1811,26 @@ input {
 .ed-step-top input[type="number"] {
   max-width: 110px;
 }
+
+/* Delivery Fast Packing Tip Card */
+.packing-tip-card {
+  margin-top: 14px;
+  background: #FFF9DB;
+  border: 1px solid #FFE066;
+  border-left: 4px solid #F08C00;
+  border-radius: 12px;
+  padding: 11px 13px;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  line-height: 1.45;
+}
+
+.packing-tip-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #B05B00;
+  margin-bottom: 3px;
+  display: block;
+}

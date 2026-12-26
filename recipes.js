@@ -2381,6 +2381,445 @@ const RECIPES = [
         timerSeconds: 600
       }
     ]
+  },
+  // --- 8. Delivery Fast (Cloud Kitchen / 10-15 Min Quick-Pack) ---
+  {
+    id: 'df-steamed-momos-chutney',
+    title: 'Steamed Momos (Veg / Paneer) + Quick Red Chutney',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 12,
+    difficulty: 'Easy',
+    emoji: '🥟',
+    tagline: 'Juicy steamed veg or paneer momos paired with fiery 3-minute street-style red garlic chutney.',
+    baseServings: 1,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use Kashmiri red chilli paste in the chutney and mild garlic.',
+      medium: 'Classic Tibetan-street balance of spicy red garlic chutney & mayo.',
+      spicy: 'Double the red chilli garlic chutney and sprinkle peri-peri chaat masala on top.'
+    },
+    packingTip: 'Line a ventilated food box with butter paper so steam escapes without making momos soggy; pack red chutney & mayo in sealed 30 ml dip cups.',
+    ingredientGroups: [
+      {
+        groupName: 'Momos (Fast Prep)',
+        items: [
+          { id: 'dsm-momos', name: 'Ready/frozen veg or paneer momos (pre-shaped)', qty: 7, unit: 'pcs' },
+          { id: 'dsm-oil', name: 'Oil for brushing steamer plate', qty: 0.5, unit: 'tsp' }
+        ]
+      },
+      {
+        groupName: 'Quick Red Chutney & Dip',
+        items: [
+          { id: 'dsm-chilli', name: 'Soaked red chillies + tomato puree', qty: 3, unit: 'tbsp', spiceSensitive: true },
+          { id: 'dsm-garlic', name: 'Minced garlic & ginger', qty: 1, unit: 'tbsp' },
+          { id: 'dsm-vinegar', name: 'Vinegar + soy sauce + pinch of sugar', qty: 1, unit: 'tsp' },
+          { id: 'dsm-mayo', name: 'Eggless mayonnaise (side dip)', qty: 1.5, unit: 'tbsp' },
+          { id: 'dsm-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Steam Momos on High',
+        instruction: 'Bring water to a rolling boil in a steamer. Brush the perforated plate with oil, space out frozen/prepped momos, and steam covered for 8 minutes until wrappers turn glossy and translucent.',
+        timerSeconds: 480,
+        tip: 'Keep 1 cm gap between momos so they don’t stick together during steaming.'
+      },
+      {
+        title: 'Simmer 3-Min Red Garlic Chutney',
+        instruction: 'While momos steam, blend soaked red chillies, tomato puree, and garlic. Simmer in 1 tsp oil with vinegar, soy sauce, sugar, and salt for 3 minutes until glossy.',
+        timerSeconds: 180
+      },
+      {
+        title: 'Pack Hot & Dispatch',
+        instruction: 'Transfer hot steamed momos into a butter-paper-lined ventilated box, sprinkle a pinch of chaat masala if desired, and pack red chutney & mayo in sealed dip cups.'
+      }
+    ]
+  },
+  {
+    id: 'df-kurkure-fried-momos',
+    title: 'Kurkure / Crispy Fried Momos',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 15,
+    difficulty: 'Easy',
+    emoji: '🥟',
+    tagline: 'Shatteringly crunchy cornflake-crusted fried momos tossed in zesty chaat-peri seasoning.',
+    baseServings: 1,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Coat in light cornflakes & season with mild oregano + chaat masala.',
+      medium: 'Classic Delhi-style crunch with spicy red chutney & peri-peri dust.',
+      spicy: 'Add extra red chilli powder to the slurry and double peri-peri seasoning.'
+    },
+    packingTip: 'Use a perforated/ventilated kraft box (never airtight plastic) so condensation doesn’t soften the crispy crust during transit.',
+    ingredientGroups: [
+      {
+        groupName: 'Momos & Crunch Coat',
+        items: [
+          { id: 'dkm-momos', name: 'Pre-steamed or frozen veg/paneer momos', qty: 7, unit: 'pcs' },
+          { id: 'dkm-slurry', name: 'Maida + cornflour (for thin batter)', qty: 3, unit: 'tbsp' },
+          { id: 'dkm-cornflakes', name: 'Crushed unsweetened cornflakes (or panko)', qty: 50, unit: 'g' },
+          { id: 'dkm-oil', name: 'Oil for deep frying', qty: 200, unit: 'ml' }
+        ]
+      },
+      {
+        groupName: 'Seasoning & Dips',
+        items: [
+          { id: 'dkm-spice', name: 'Peri-peri / chaat masala', qty: 1, unit: 'tsp', spiceSensitive: true },
+          { id: 'dkm-chutney', name: 'Spicy momo red chutney + mayo', qty: 3, unit: 'tbsp' },
+          { id: 'dkm-salt', name: 'Salt', qty: null, unit: 'to taste' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Dip in Slurry & Roll in Cornflakes',
+        instruction: 'Whisk maida, cornflour, salt, and water into a thin flowing slurry. Dip each momo in slurry, then press firmly into crushed cornflakes for an even crunchy coat.'
+      },
+      {
+        title: 'Deep-Fry Until Golden & Kurkure',
+        instruction: 'Fry coated momos in medium-hot oil for 4 minutes, turning once, until deep golden and super crispy. Drain on a wire rack for 30 seconds.',
+        timerSeconds: 240
+      },
+      {
+        title: 'Dust Seasoning & Pack Crisp',
+        instruction: 'Dust piping hot momos with peri-peri / chaat masala and pack immediately in a ventilated box with sealed chutney & mayo cups.'
+      }
+    ]
+  },
+  {
+    id: 'df-loaded-kulhad-pizza',
+    title: 'Loaded Mini / Kulhad Pizza',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 12,
+    difficulty: 'Easy',
+    emoji: '🍕',
+    tagline: 'Gooey, cheesy tandoori-veggie kulhad pizza loaded with sweet corn, capsicum, and oregano.',
+    baseServings: 1,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use sweet pizza-pasta sauce and oregano only.',
+      medium: 'Classic cafe style with tandoori mayo, chilli flakes, and oregano.',
+      spicy: 'Add chopped jalapenos and extra red chilli flakes on top.'
+    },
+    packingTip: 'Cover the hot kulhad tightly with a double layer of aluminium foil and place upright in a snug cardboard sleeve or cup holder.',
+    ingredientGroups: [
+      {
+        groupName: 'Base & Veggies',
+        items: [
+          { id: 'dkp-bread', name: 'Cubed bread or mini pizza base pieces', qty: 2, unit: 'slices' },
+          { id: 'dkp-veggies', name: 'Diced onion, capsicum, tomato & sweet corn', qty: 80, unit: 'g' },
+          { id: 'dkp-paneer', name: 'Small paneer cubes (optional)', qty: 30, unit: 'g' }
+        ]
+      },
+      {
+        groupName: 'Sauces & Cheese',
+        items: [
+          { id: 'dkp-sauce', name: 'Pizza-pasta sauce + tandoori mayo', qty: 2.5, unit: 'tbsp' },
+          { id: 'dkp-cheese', name: 'Grated mozzarella + cheddar blend', qty: 60, unit: 'g' },
+          { id: 'dkp-herbs', name: 'Oregano & red chilli flakes', qty: 1, unit: 'tsp', spiceSensitive: true },
+          { id: 'dkp-butter', name: 'Melted butter', qty: 1, unit: 'tsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Toss Bread Cubes & Veggies in Sauce',
+        instruction: 'In a bowl, toss toasted bread/pizza base cubes, diced veggies, paneer, pizza sauce, tandoori mayo, and half the cheese.'
+      },
+      {
+        title: 'Layer into Kulhad with Extra Cheese',
+        instruction: 'Spoon the saucy mix into a food-safe kulhad or oven-safe bowl. Top generously with remaining mozzarella cheese, oregano, and chilli flakes.'
+      },
+      {
+        title: 'Bake / Air-Fry Until Bubbly',
+        instruction: 'Bake in a preheated oven/air-fryer at 190°C (or cover in a heavy kadai) for 6 minutes until cheese melts and bubbles golden. Drizzle melted butter and pack!',
+        timerSeconds: 360
+      }
+    ]
+  },
+  {
+    id: 'df-crispy-tawa-bread-pizza',
+    title: 'Crispy Tawa Bread Pizza',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 10,
+    difficulty: 'Easy',
+    emoji: '🍕',
+    tagline: 'Zero-oven, super-crisp buttered bread pizza with melty mozzarella and crunchy veggies.',
+    baseServings: 2,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Stick to sweet pizza sauce and oregano.',
+      medium: 'Classic balance of oregano and 1/2 tsp chilli flakes.',
+      spicy: 'Double chilli flakes and add finely chopped green chilli.'
+    },
+    packingTip: 'Place a small parchment square between stacked slices or pack flat in a shallow pizza box lined with butter paper.',
+    ingredientGroups: [
+      {
+        groupName: 'Bread & Toppings',
+        items: [
+          { id: 'dtb-bread', name: 'Thick sandwich bread slices', qty: 4, unit: 'slices' },
+          { id: 'dtb-butter', name: 'Salted butter', qty: 1.5, unit: 'tbsp' },
+          { id: 'dtb-veggies', name: 'Finely chopped onion, capsicum, tomato & corn', qty: 100, unit: 'g' }
+        ]
+      },
+      {
+        groupName: 'Sauce & Cheese',
+        items: [
+          { id: 'dtb-sauce', name: 'Pizza sauce (or ketchup + garlic)', qty: 3, unit: 'tbsp' },
+          { id: 'dtb-cheese', name: 'Grated mozzarella cheese', qty: 80, unit: 'g' },
+          { id: 'dtb-herbs', name: 'Oregano & chilli flakes', qty: 1, unit: 'tsp', spiceSensitive: true }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Pre-Toast One Side Crisp',
+        instruction: 'Lightly butter one side of the bread slices and toast butter-side down on a tawa for 1 minute until crisp. Flip off heat.',
+        timerSeconds: 60
+      },
+      {
+        title: 'Spread Sauce, Veggies & Cheese',
+        instruction: 'Spread pizza sauce on the toasted side, scatter chopped veggies and corn, and top with mozzarella, oregano, and chilli flakes.'
+      },
+      {
+        title: 'Cover & Melt on Low Tawa',
+        instruction: 'Butter the tawa lightly, place topped bread slices on lowest heat, cover with a domed lid, and cook for 4 minutes until bottom is golden crisp and cheese is melty.',
+        timerSeconds: 240
+      }
+    ]
+  },
+  {
+    id: 'df-street-egg-bread-omelette',
+    title: 'Street-Style Egg Bread Omelette',
+    category: 'Delivery Fast',
+    isVeg: false,
+    prepTime: 8,
+    difficulty: 'Easy',
+    emoji: '🍳',
+    tagline: '8-minute high-turnover Mumbai/Delhi street-style masala egg omelette folded with toasted bread.',
+    baseServings: 1,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Skip green chilli and season with black pepper & salt.',
+      medium: 'Classic thela style with chopped onion, green chilli, coriander & chaat masala.',
+      spicy: 'Add extra green chilli and a drizzle of spicy green chutney inside.'
+    },
+    packingTip: 'Wrap tightly in butter paper followed by aluminium foil, then slice diagonally so it stays piping hot and neat to eat.',
+    ingredientGroups: [
+      {
+        groupName: 'Omelette',
+        items: [
+          { id: 'deb-eggs', name: 'Large eggs', qty: 2, unit: 'pcs' },
+          { id: 'deb-onion', name: 'Finely chopped onion & coriander', qty: 3, unit: 'tbsp' },
+          { id: 'deb-chilli', name: 'Chopped green chilli & chaat masala', qty: 1, unit: 'tsp', spiceSensitive: true },
+          { id: 'deb-salt', name: 'Salt & black pepper', qty: null, unit: 'to taste' }
+        ]
+      },
+      {
+        groupName: 'Bread & Butter',
+        items: [
+          { id: 'deb-bread', name: 'Bread slices', qty: 2, unit: 'slices' },
+          { id: 'deb-butter', name: 'Butter', qty: 1, unit: 'tbsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Whisk Frothy Masala Eggs',
+        instruction: 'Beat eggs briskly with chopped onion, coriander, green chilli, chaat masala, pepper, and salt.'
+      },
+      {
+        title: 'Pour, Dip Bread & Fold',
+        instruction: 'Melt butter on a hot tawa, pour in beaten eggs, immediately dip both bread slices onto the wet surface, flip them onto the omelette, and cook for 2 minutes. Flip whole, fold edges, and toast 1 minute until golden.',
+        timerSeconds: 180
+      }
+    ]
+  },
+  {
+    id: 'df-paneer-egg-kathi-roll',
+    title: 'Paneer / Egg Kathi Roll',
+    category: 'Delivery Fast',
+    isVeg: false,
+    prepTime: 12,
+    difficulty: 'Easy',
+    emoji: '🌯',
+    tagline: 'Flaky paratha layered with masala egg (skip egg for pure veg) and smoky spiced paneer.',
+    baseServings: 1,
+    hasSpiceToggle: true,
+    spiceNotes: {
+      mild: 'Use mild Kashmiri chilli in the paneer and skip green chillies.',
+      medium: 'Classic Kolkata street roll with mint chutney, pickled onions & chaat masala.',
+      spicy: 'Add extra green chilli-vinegar onions and spicy red garlic sauce.'
+    },
+    packingTip: 'Roll tightly in parchment/butter paper (twist the bottom closed), then wrap in foil so the roll holds shape without leaking.',
+    ingredientGroups: [
+      {
+        groupName: 'Paratha & Egg Base',
+        items: [
+          { id: 'dpk-paratha', name: 'Ready lachha paratha or tortilla', qty: 1, unit: 'pc' },
+          { id: 'dpk-egg', name: 'Egg (beaten with pinch of salt — omit for Veg)', qty: 1, unit: 'pc' },
+          { id: 'dpk-oil', name: 'Oil or ghee', qty: 1, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'Smoky Paneer Filling',
+        items: [
+          { id: 'dpk-paneer', name: 'Paneer strips', qty: 100, unit: 'g' },
+          { id: 'dpk-spices', name: 'Ginger-garlic, tandoori masala & chilli', qty: 1.5, unit: 'tsp', spiceSensitive: true },
+          { id: 'dpk-onion', name: 'Thinly sliced onion rings + capsicum', qty: 4, unit: 'tbsp' },
+          { id: 'dpk-chutney', name: 'Mint-coriander chutney + tomato ketchup + chaat masala', qty: 2, unit: 'tbsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Sear Spiced Paneer & Veggies',
+        instruction: 'In 1 tsp oil on high heat, toss paneer strips with tandoori masala, ginger-garlic, salt, and capsicum for 3 minutes until lightly charred. Set aside.',
+        timerSeconds: 180
+      },
+      {
+        title: 'Crisp Paratha with Egg Layer',
+        instruction: 'Cook paratha on a hot tawa for 1 minute. Pour beaten egg onto the tawa, place paratha right over it, press gently, and cook 1 minute until egg sets onto the paratha. (For Veg, skip egg and crisp paratha directly.)',
+        timerSeconds: 120
+      },
+      {
+        title: 'Assemble & Roll Tightly',
+        instruction: 'Place paratha egg-side up, layer seared paneer, raw onion rings, mint chutney, ketchup, and chaat masala. Roll tightly in butter paper + foil!'
+      }
+    ]
+  },
+  {
+    id: 'df-no-bake-tiramisu-cup',
+    title: 'No-Bake Tiramisu Cup (Make-Ahead)',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 10,
+    difficulty: 'Easy',
+    emoji: '🍨',
+    tagline: '10-minute active assembly (+ chill): espresso-soaked sponge/biscuits layered with velvety cream.',
+    baseServings: 2,
+    hasSpiceToggle: false,
+    packingTip: 'Assemble in clear 200 ml PET dessert cups with dome lids; tape the lid edge securely and pack upright with a wooden spoon.',
+    ingredientGroups: [
+      {
+        groupName: 'Coffee Soak',
+        items: [
+          { id: 'dtc-coffee', name: 'Strong instant coffee powder', qty: 2, unit: 'tsp' },
+          { id: 'dtc-water', name: 'Warm water', qty: 80, unit: 'ml' },
+          { id: 'dtc-biscuits', name: 'Ladyfingers or Marie/sponge cake pieces', qty: 8, unit: 'pcs' }
+        ]
+      },
+      {
+        groupName: 'Cream Layer & Dust',
+        items: [
+          { id: 'dtc-cream', name: 'Whipped cream (sweetened, soft peaks)', qty: 150, unit: 'g' },
+          { id: 'dtc-cheese', name: 'Cream cheese or hung curd (for richness)', qty: 60, unit: 'g' },
+          { id: 'dtc-cocoa', name: 'Unsweetened cocoa powder (for dusting)', qty: 1, unit: 'tbsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Brew Quick Coffee Soak',
+        instruction: 'Dissolve instant coffee in warm water in a shallow bowl and let it cool slightly.'
+      },
+      {
+        title: 'Fold Silky Cream Mix',
+        instruction: 'Gently fold cream cheese (or smooth hung curd) into whipped cream until thick and velvety.'
+      },
+      {
+        title: 'Layer Cups, Dust Cocoa & Chill',
+        instruction: 'Quickly dip biscuits/sponge in coffee (1 second each so they don’t turn mushy) and layer in cups alternating with cream. Dust generously with cocoa powder and chill at least 30 mins before dispatch!',
+        tip: 'Prep cups in batches ahead of rush hour—they stay fresh refrigerated for 48 hours.'
+      }
+    ]
+  },
+  {
+    id: 'df-no-bake-cheese-cupcake-jar',
+    title: 'No-Bake Cheese Cupcake / Jar',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 12,
+    difficulty: 'Easy',
+    emoji: '🍰',
+    tagline: '12-minute active assembly (+ chill): crunchy buttery biscuit base topped with whipped cheesecake mousse.',
+    baseServings: 2,
+    hasSpiceToggle: false,
+    packingTip: 'Use leak-proof 200 ml dessert jars with screw-top or snap lids; tape lid rim and keep chilled until rider pickup.',
+    ingredientGroups: [
+      {
+        groupName: 'Crunchy Base',
+        items: [
+          { id: 'dcj-biscuits', name: 'Crushed digestive / Lotus Biscoff biscuits', qty: 80, unit: 'g' },
+          { id: 'dcj-butter', name: 'Melted unsalted butter', qty: 2, unit: 'tbsp' }
+        ]
+      },
+      {
+        groupName: 'No-Bake Cheesecake Layer',
+        items: [
+          { id: 'dcj-cheese', name: 'Softened cream cheese', qty: 120, unit: 'g' },
+          { id: 'dcj-cream', name: 'Chilled whipped cream', qty: 100, unit: 'g' },
+          { id: 'dcj-sugar', name: 'Powdered sugar + 1/2 tsp vanilla', qty: 2.5, unit: 'tbsp' },
+          { id: 'dcj-compote', name: 'Berry compote, Nutella or Biscoff spread (topping)', qty: 2, unit: 'tbsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Press Buttery Biscuit Base',
+        instruction: 'Mix crushed biscuits with melted butter until like wet sand. Press firmly into the bottom of 2 dessert jars/cups.'
+      },
+      {
+        title: 'Whip Smooth Cheesecake Mousse',
+        instruction: 'Beat softened cream cheese with powdered sugar and vanilla until smooth, then fold in chilled whipped cream until light and airy.',
+        timerSeconds: 120
+      },
+      {
+        title: 'Pipe, Top & Chill',
+        instruction: 'Spoon or pipe cheesecake mousse over the biscuit base, swirl berry compote or melted Nutella on top, and chill at least 30 minutes before packing!'
+      }
+    ]
+  },
+  {
+    id: 'df-hot-cafe-coffee',
+    title: 'Hot Cafe-Style Coffee',
+    category: 'Delivery Fast',
+    isVeg: true,
+    prepTime: 5,
+    difficulty: 'Easy',
+    emoji: '☕',
+    tagline: 'Rich, velvety frothed hot coffee whipped in 2 minutes and poured with hot milk.',
+    baseServings: 1,
+    hasSpiceToggle: false,
+    packingTip: 'Use a double-wall paper cup with a sip-lid, place a small foil/cling-film seal under the lid, and tape the lid edge to prevent spills.',
+    ingredientGroups: [
+      {
+        groupName: 'Coffee Froth & Milk',
+        items: [
+          { id: 'dhc-coffee', name: 'Instant coffee powder', qty: 2, unit: 'tsp' },
+          { id: 'dhc-sugar', name: 'Sugar', qty: 2, unit: 'tsp' },
+          { id: 'dhc-water', name: 'Hot water (for whipping)', qty: 1.5, unit: 'tbsp' },
+          { id: 'dhc-milk', name: 'Hot steaming full-cream milk', qty: 200, unit: 'ml' },
+          { id: 'dhc-cocoa', name: 'Cocoa powder (optional dust)', qty: 0.25, unit: 'tsp' }
+        ]
+      }
+    ],
+    steps: [
+      {
+        title: 'Whip Thick Coffee Foam',
+        instruction: 'In a cup, whisk instant coffee, sugar, and 1.5 tbsp hot water briskly (with a spoon or handheld frother) for 2 minutes until pale caramel-colored and thick.',
+        timerSeconds: 120
+      },
+      {
+        title: 'Pour Hot Milk & Seal Cup',
+        instruction: 'Slowly pour steaming hot milk into the whipped coffee, stir gently to create a thick foam top, dust with cocoa, and seal the double-wall cup tightly!'
+      }
+    ]
   }
 ];
 
@@ -2417,7 +2856,11 @@ const PANTRY_STAPLES = [
   { id: 'curd', label: 'Curd / Dahi', keywords: ['curd', 'dahi'] },
   { id: 'moong', label: 'Moong Dal', keywords: ['moong'] },
   { id: 'gobhi', label: 'Gobhi', keywords: ['gobhi', 'cauliflower'] },
-  { id: 'pb', label: 'Peanut Butter', keywords: ['peanut butter'] }
+  { id: 'pb', label: 'Peanut Butter', keywords: ['peanut butter'] },
+  { id: 'momos', label: 'Frozen Momos', keywords: ['momo'] },
+  { id: 'pizzabase', label: 'Pizza Base', keywords: ['pizza base', 'kulhad'] },
+  { id: 'wrap', label: 'Paratha / Wrap', keywords: ['paratha', 'roti', 'tortilla'] },
+  { id: 'cream', label: 'Cream / Cream Cheese', keywords: ['cream', 'whipped'] }
 ];
 
 /**

@@ -4,6 +4,7 @@
   const STORAGE_KEY = 'gharchef_state_v1';
   const CATEGORIES = [
     'All',
+    'Delivery Fast',
     'Burgers',
     'South Indian',
     'North Indian',
@@ -18,6 +19,7 @@
     'Drinks & Desserts'
   ];
   const CATEGORY_EMOJIS = {
+    'Delivery Fast': '📦',
     'Burgers': '🍔',
     'South Indian': '🥞',
     'North Indian': '🥘',
@@ -105,6 +107,7 @@
     resetChecklistBtn: $('resetChecklistBtn'),
     copyMissingBtn: $('copyMissingBtn'),
     ingredientGroupsContainer: $('ingredientGroupsContainer'),
+    detailPackingTip: $('detailPackingTip'),
     startCookingBtn: $('startCookingBtn'),
 
     // Cooking Mode View
@@ -812,6 +815,12 @@
     }).join('');
 
     els.ingredientProgressPill.textContent = `${checkedCount} / ${totalItems} ready`;
+    if (recipe.packingTip) {
+      els.detailPackingTip.innerHTML = `<span class="packing-tip-title">📦 Cloud Kitchen Packing Tip</span>${recipe.packingTip}`;
+      els.detailPackingTip.classList.remove('hidden');
+    } else {
+      els.detailPackingTip.classList.add('hidden');
+    }
     updateNavBadges();
     renderMissingListTab();
   }
@@ -1195,6 +1204,11 @@
         timerHTML = renderTimerBoxHTML(currentStepIdx, timer);
       }
 
+      const isLast = currentStepIdx === totalSteps - 1;
+      const packingHTML = isLast && recipe.packingTip
+        ? `<div class="packing-tip-card"><span class="packing-tip-title">📦 Packing Reminder</span>${recipe.packingTip}</div>`
+        : '';
+
       els.focusStepCard.innerHTML = `
         <div>
           <span class="step-badge ${isStepDone ? 'done' : ''}">
@@ -1203,18 +1217,22 @@
           <h2 class="step-title">${step.title}</h2>
           <p class="step-instruction">${step.instruction}</p>
           ${step.tip ? `<div class="step-tip"><strong>Chef Tip:</strong> ${step.tip}</div>` : ''}
+          ${packingHTML}
         </div>
         ${timerHTML}
       `;
 
       els.prevStepBtn.disabled = currentStepIdx === 0;
-      const isLast = currentStepIdx === totalSteps - 1;
       els.nextStepBtn.textContent = isLast ? 'Finish Dish 🎉' : 'Mark Done & Next →';
       els.nextStepBtn.classList.toggle('finish', isLast);
     } else {
       els.focusModeContainer.classList.add('hidden');
       els.cookingFooter.classList.add('hidden');
       els.fullListContainer.classList.remove('hidden');
+
+      const packingListHTML = recipe.packingTip
+        ? `<div class="packing-tip-card"><span class="packing-tip-title">📦 Packing Reminder</span>${recipe.packingTip}</div>`
+        : '';
 
       els.fullListContainer.innerHTML = recipe.steps.map((s, idx) => {
         const done = Boolean(completedMap[idx]);
@@ -1241,7 +1259,7 @@
             <p class="full-step-desc">${s.instruction}</p>
           </div>
         `;
-      }).join('');
+      }).join('') + packingListHTML;
     }
 
     updateFloatingTimerBanner();
