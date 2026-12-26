@@ -172,11 +172,10 @@ const RECIPES = [
       {
         "title": "Assemble & Serve Hot",
         "instruction": "Spread mint mayo on the bottom bun, layer lettuce, hot aloo tikki, tomato slices, and onion rings. Drizzle ketchup on the top bun, crown it, and serve immediately!",
-        "visualTag": "chop",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "chop"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/desi-aloo-tikki-burger.jpg"
   },
   {
     "id": "crispy-paneer-burger",
@@ -330,11 +329,10 @@ const RECIPES = [
         "title": "Toast Buns & Assemble",
         "instruction": "Toast buttered buns for 1 minute. Layer smoky mayo, crunchy slaw, hot crispy paneer, a cheese slice, and onion rings. Serve hot!",
         "timerSeconds": 60,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/crispy-paneer-burger.jpg"
   },
   {
     "id": "classic-veg-cheese-burger",
@@ -485,11 +483,10 @@ const RECIPES = [
       {
         "title": "Toast Buns & Stack",
         "instruction": "Toast buns lightly in butter. Spread sauce on both halves, add lettuce, cheesy veggie patty, tomato, and gherkins. Serve warm!",
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/classic-veg-cheese-burger.jpg"
   },
   {
     "id": "crispy-chicken-burger",
@@ -631,11 +628,10 @@ const RECIPES = [
       {
         "title": "Toast Buns & Assemble",
         "instruction": "Mix mayo and sriracha. Toast buttered buns, spread sriracha mayo, layer lettuce, pickles, hot crispy chicken, and cheese. Bite in!",
-        "visualTag": "mix",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "mix"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/crispy-chicken-burger.jpg"
   },
   {
     "id": "street-style-egg-burger",
@@ -764,11 +760,10 @@ const RECIPES = [
       {
         "title": "Assemble & Serve",
         "instruction": "Spread green chutney and ketchup on the toasted bun halves. Slide in the hot folded masala omelette, tomato slices, and cheese slice. Serve immediately!",
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/street-style-egg-burger.jpg"
   },
   {
     "id": "bombay-grilled-cheese-sandwich",
@@ -863,11 +858,10 @@ const RECIPES = [
         "instruction": "Close with the third slice, butter the outside, and grill in a sandwich maker or weighted skillet for 4 minutes until crisp and cheese is bubbly.",
         "timerSeconds": 240,
         "tip": "Cut into 4 neat squares and serve with extra green chutney and sev!",
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/bombay-grilled-cheese-sandwich.jpg"
   },
   {
     "id": "creamy-corn-spinach-sandwich",
@@ -967,11 +961,10 @@ const RECIPES = [
         "title": "Toast Until Golden",
         "instruction": "Spread the filling between bread slices, butter the outsides lightly, and toast on a pan for 3 minutes until golden brown and melty.",
         "timerSeconds": 180,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/creamy-corn-spinach-sandwich.jpg"
   },
   {
     "id": "arrabbiata-penne-pasta",
@@ -1072,11 +1065,10 @@ const RECIPES = [
       {
         "title": "Toss Pasta & Finish",
         "instruction": "Add boiled penne and a splash of reserved pasta water. Toss for 1 minute so sauce coats every tube, top with cheese, and serve hot!",
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/arrabbiata-penne-pasta.jpg"
   },
   {
     "id": "creamy-white-sauce-pasta",
@@ -1178,11 +1170,10 @@ const RECIPES = [
       {
         "title": "Fold in Cheese, Veggies & Pasta",
         "instruction": "Stir in grated cheese, oregano, pepper, chilli flakes, sautéed veggies, and boiled pasta. Toss gently for 1 minute and serve immediately.",
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/creamy-white-sauce-pasta.jpg"
   },
   {
     "id": "street-style-masala-maggi",
@@ -1278,11 +1269,10 @@ const RECIPES = [
         "instruction": "Break the noodle cake into two and drop into the boiling masala. Cook uncovered for 2 minutes, stirring occasionally until saucy and glossy.",
         "timerSeconds": 120,
         "tip": "Turn off heat while there’s still a little sauciness—it thickens as it cools.",
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/street-style-masala-maggi.jpg"
   },
   {
     "id": "crispy-peri-peri-fries",
@@ -1376,11 +1366,10 @@ const RECIPES = [
       {
         "title": "Toss Hot in Peri-Peri Mix",
         "instruction": "While fries are piping hot, transfer to a mixing bowl, sprinkle the peri-peri spice mix and salt, and toss vigorously. Serve immediately!",
-        "visualTag": "mix",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "mix"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/crispy-peri-peri-fries.jpg"
   },
   {
     "id": "cafe-style-cold-coffee",
@@ -1451,11 +1440,10 @@ const RECIPES = [
       {
         "title": "Swirl & Serve Chilled",
         "instruction": "Drizzle chocolate syrup inside a tall glass, pour in the frothy cold coffee, dust with cocoa, and sip immediately!",
-        "visualTag": "assemble",
-        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "assemble"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/cafe-style-cold-coffee.jpg"
   },
   {
     "id": "adrak-elaichi-masala-chai",
@@ -1534,11 +1522,10 @@ const RECIPES = [
         "instruction": "Pour in milk and bring to a gentle rolling boil. Simmer for 2 minutes, stirring/ladling to aerate, until rich caramel-brown.",
         "timerSeconds": 120,
         "tip": "Strain into kulhads or mugs and pair with hot pakoras or a grilled sandwich!",
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/adrak-elaichi-masala-chai.jpg"
   },
   {
     "id": "indori-kanda-poha",
@@ -1653,11 +1640,10 @@ const RECIPES = [
         "title": "Steam-Fold Poha & Serve",
         "instruction": "Add the seasoned poha, toss gently on low heat, cover with a lid for 2 minutes to steam through, then finish with lemon juice, fresh coriander, and crispy sev.",
         "timerSeconds": 120,
-        "visualTag": "steam",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "steam"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/indori-kanda-poha.jpg"
   },
   {
     "id": "masala-omelette-toast",
@@ -1746,11 +1732,10 @@ const RECIPES = [
         "title": "Flip & Toast Crisp",
         "instruction": "Carefully flip the entire omelette-bread together, fold the overhanging egg edges inward, and toast for 1 minute until golden. Slice and serve hot with ketchup!",
         "timerSeconds": 60,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/masala-omelette-toast.jpg"
   },
   {
     "id": "paneer-bhurji",
@@ -1854,11 +1839,10 @@ const RECIPES = [
         "instruction": "Add crumbled paneer and garam masala. Toss gently for 2 minutes (don’t overcook or paneer turns chewy). Finish with coriander and lemon juice.",
         "timerSeconds": 120,
         "tip": "Add 2 tbsp warm milk if you prefer a moist, creamy Amritsari-style bhurji.",
-        "visualTag": "assemble",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "assemble"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/paneer-bhurji.jpg"
   },
   {
     "id": "aloo-paratha",
@@ -1959,11 +1943,10 @@ const RECIPES = [
         "instruction": "Place on a hot tawa for 1 minute, flip, spread ghee/butter, and roast both sides for 2 minutes pressing lightly until golden-brown and crisp.",
         "timerSeconds": 120,
         "tip": "Serve piping hot with cold dahi, mango pickle, and a dollop of white butter.",
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/aloo-paratha.jpg"
   },
   {
     "id": "quick-chole-bhature",
@@ -2077,11 +2060,10 @@ const RECIPES = [
         "title": "Fry Fluffy Bhature",
         "instruction": "Roll rested dough balls into ovals and deep-fry in smoking-hot oil for 1 minute each, pressing gently so they puff up golden.",
         "timerSeconds": 60,
-        "visualTag": "fry",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "fry"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/quick-chole-bhature.jpg"
   },
   {
     "id": "crispy-chilli-potato",
@@ -2182,11 +2164,10 @@ const RECIPES = [
         "title": "Toss High-Heat Sauce & Serve",
         "instruction": "In a wok, stir-fry garlic, ginger, cubed onion, and capsicum on high heat for 1 minute. Add soy sauce, chilli sauce, ketchup, vinegar, and 2 tbsp water. Toss in crispy potatoes for 30 seconds, garnish with sesame seeds, and serve immediately!",
         "timerSeconds": 60,
-        "visualTag": "fry",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "fry"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/crispy-chilli-potato.jpg"
   },
   {
     "id": "veg-cheese-grilled-sandwich",
@@ -2268,11 +2249,10 @@ const RECIPES = [
         "title": "Grill Until Golden & Melty",
         "instruction": "Grill in a sandwich toaster or weighted tawa for 3 minutes until golden brown and crisp. Cut diagonally and serve hot!",
         "timerSeconds": 180,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/veg-cheese-grilled-sandwich.jpg"
   },
   {
     "id": "bun-maska-cutting-chai",
@@ -2362,11 +2342,10 @@ const RECIPES = [
         "title": "Toast & Slather Bun Maska",
         "instruction": "Slice buns horizontally, lightly warm on a tawa for 30 seconds, and slather generously with whipped butter. Dip into hot cutting chai and enjoy!",
         "timerSeconds": 30,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/bun-maska-cutting-chai.jpg"
   },
   {
     "id": "dhaba-style-dal-tadka",
@@ -2485,11 +2464,10 @@ const RECIPES = [
       {
         "title": "Sizzle Final Dhaba Tadka",
         "instruction": "Heat remaining 1 tbsp ghee in a tadka ladle, crackle remaining jeera, golden garlic, dried red chilli, and Kashmiri chilli powder. Pour sizzling over the dal and serve with jeera rice!",
-        "visualTag": "fry",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "fry"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/dhaba-style-dal-tadka.jpg"
   },
   {
     "id": "paneer-butter-masala",
@@ -2602,11 +2580,10 @@ const RECIPES = [
         "title": "Simmer Paneer & Finish with Cream",
         "instruction": "Add paneer cubes, garam masala, sugar, crushed kasuri methi, and salt. Simmer for 2 minutes, swirl in fresh cream, and serve hot with naan or jeera rice!",
         "timerSeconds": 120,
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/paneer-butter-masala.jpg"
   },
   {
     "id": "veg-fried-rice",
@@ -2691,11 +2668,10 @@ const RECIPES = [
         "title": "Toss Rice & Sauces on High Heat",
         "instruction": "Add cooled cooked rice, soy sauce, vinegar, black pepper, and salt. Toss briskly on high heat for 2 minutes until steaming and smoky. Top with spring onion greens!",
         "timerSeconds": 120,
-        "visualTag": "steam",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "steam"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/veg-fried-rice.jpg"
   },
   {
     "id": "home-style-chicken-curry",
@@ -2808,11 +2784,10 @@ const RECIPES = [
         "title": "Simmer Until Tender",
         "instruction": "Pour in 1 cup hot water, cover with a lid, and simmer on low for 15 minutes until chicken is tender and oil floats on top. Finish with garam masala and coriander!",
         "timerSeconds": 900,
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/home-style-chicken-curry.jpg"
   },
   {
     "id": "one-pot-egg-biryani",
@@ -2922,11 +2897,10 @@ const RECIPES = [
         "instruction": "Spread drained soaked rice over the masala, nestle in the seared eggs, pour warm water, and top with reserved fried onions. Cover tightly and cook on low for 12 minutes.",
         "timerSeconds": 720,
         "tip": "Let it rest covered for 5 minutes before fluffing with a fork; serve with boondi raita!",
-        "visualTag": "fry",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "fry"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/one-pot-egg-biryani.jpg"
   },
   {
     "id": "mango-banana-shake",
@@ -2986,11 +2960,10 @@ const RECIPES = [
       {
         "title": "Garnish & Serve Chilled",
         "instruction": "Pour into tall glasses, top with chopped almonds/cashews, and serve immediately!",
-        "visualTag": "chop",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "chop"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/mango-banana-shake.jpg"
   },
   {
     "id": "quick-suji-halwa",
@@ -3058,11 +3031,10 @@ const RECIPES = [
         "title": "Fold in Sugar & Cardamom",
         "instruction": "Add sugar and cardamom powder. Stir for 2 minutes until sugar melts, halwa turns glossy, and leaves the sides of the pan. Serve warm!",
         "timerSeconds": 120,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/quick-suji-halwa.jpg"
   },
   {
     "id": "masala-dosa-aloo",
@@ -3164,11 +3136,10 @@ const RECIPES = [
       {
         "title": "Stuff & Fold Crisp",
         "instruction": "Place 2 tbsp aloo masala in the center, fold the dosa into a crisp roll or triangle, and serve hot with coconut chutney and sambhar!",
-        "visualTag": "assemble",
-        "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "assemble"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/masala-dosa-aloo.jpg"
   },
   {
     "id": "instant-rava-idli",
@@ -3271,11 +3242,10 @@ const RECIPES = [
         "instruction": "Grease idli moulds. Stir Eno gently into the batter until frothy, pour immediately into moulds, and steam on medium-high for 10 minutes.",
         "timerSeconds": 600,
         "tip": "Insert a toothpick to check—it should come out clean!",
-        "visualTag": "mix",
-        "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "mix"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/instant-rava-idli.jpg"
   },
   {
     "id": "vegetable-rava-upma",
@@ -3377,11 +3347,10 @@ const RECIPES = [
         "title": "Boil Water & Fold Rava",
         "instruction": "Pour in hot water and salt; bring to a rolling boil. Lower heat, slowly pour roasted rava in a thin stream while stirring continuously to avoid lumps. Cover and steam for 2 minutes, then finish with lemon juice!",
         "timerSeconds": 120,
-        "visualTag": "steam",
-        "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "steam"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/vegetable-rava-upma.jpg"
   },
   {
     "id": "south-indian-lemon-rice",
@@ -3476,11 +3445,10 @@ const RECIPES = [
       {
         "title": "Finish with Fresh Lemon Juice",
         "instruction": "Switch off the stove, pour fresh lemon juice over the warm rice, toss gently with coriander, and serve!",
-        "visualTag": "assemble",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "assemble"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/south-indian-lemon-rice.jpg"
   },
   {
     "id": "quick-home-sambhar",
@@ -3575,11 +3543,10 @@ const RECIPES = [
       {
         "title": "Add Sizzling Mustard Tadka",
         "instruction": "Heat oil in a tadka pan, crackle mustard seeds, dried red chilli, hing, and curry leaves. Pour over hot sambhar and serve with idli or dosa!",
-        "visualTag": "fry",
-        "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "fry"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1694849789325-914b71ab4075?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/quick-home-sambhar.jpg"
   },
   {
     "id": "rajma-masala",
@@ -3676,11 +3643,10 @@ const RECIPES = [
         "instruction": "Add boiled rajma along with its cooking water. Mash a few beans against the pot side for creamy thickness and simmer on low for 10 minutes. Finish with garam masala, kasuri methi, and coriander!",
         "timerSeconds": 600,
         "tip": "Serve piping hot over steamed jeera rice with sliced onion rings.",
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/rajma-masala.jpg"
   },
   {
     "id": "kadhai-paneer",
@@ -3782,11 +3748,10 @@ const RECIPES = [
         "title": "Toss Paneer & Finish",
         "instruction": "Add 1/4 cup warm water, seared paneer, peppers, garam masala, and crushed kasuri methi. Toss for 2 minutes and garnish with ginger juliennes!",
         "timerSeconds": 120,
-        "visualTag": "fry",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "fry"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/kadhai-paneer.jpg"
   },
   {
     "id": "aloo-gobhi",
@@ -3878,11 +3843,10 @@ const RECIPES = [
         "instruction": "Add turmeric, coriander powder, chilli powder, chopped tomato, and salt. Cover with a tight lid and cook on low for 10 minutes, tossing twice, until tender without adding water.",
         "timerSeconds": 600,
         "tip": "Sprinkle amchur and garam masala at the very end for bright flavor.",
-        "visualTag": "steam",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "steam"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/aloo-gobhi.jpg"
   },
   {
     "id": "jeera-rice",
@@ -3960,11 +3924,10 @@ const RECIPES = [
         "title": "Simmer Covered Until Fluffy",
         "instruction": "Pour in hot water and salt, bring to a boil, cover tightly, and cook on the lowest flame for 10 minutes. Rest 5 minutes, fluff with a fork, and garnish with coriander!",
         "timerSeconds": 600,
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/jeera-rice.jpg"
   },
   {
     "id": "home-style-butter-chicken",
@@ -4066,11 +4029,10 @@ const RECIPES = [
         "title": "Simmer Chicken in Butter Gravy",
         "instruction": "Melt remaining butter, pour in tomato puree, seared chicken, honey, crushed kasuri methi, and salt. Simmer for 4 minutes, swirl in fresh cream, and serve with naan!",
         "timerSeconds": 240,
-        "visualTag": "blend",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "blend"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/home-style-butter-chicken.jpg"
   },
   {
     "id": "high-protein-besan-chilla",
@@ -4165,11 +4127,10 @@ const RECIPES = [
         "title": "Cook & Stuff Chillas",
         "instruction": "Spread a ladle of batter onto a lightly greased hot tawa. Cook for 2 minutes until golden underneath, flip, cook 1 minute, add paneer stuffing, fold in half, and serve with green chutney!",
         "timerSeconds": 180,
-        "visualTag": "mix",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "mix"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/high-protein-besan-chilla.jpg"
   },
   {
     "id": "boiled-egg-sprouts-salad",
@@ -4252,11 +4213,10 @@ const RECIPES = [
       {
         "title": "Toss Bowl & Serve Fresh",
         "instruction": "In a bowl, toss sprouts, diced cucumber, onion, tomato, lemon juice, chaat masala, jeera powder, pepper, black salt, and coriander. Top with quartered boiled eggs and enjoy!",
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/boiled-egg-sprouts-salad.jpg"
   },
   {
     "id": "grilled-tikka-protein-wrap",
@@ -4346,11 +4306,10 @@ const RECIPES = [
         "title": "Warm Rotis & Assemble",
         "instruction": "Warm whole-wheat rotis on the tawa for 30 seconds. Spread mint-curd sauce, layer crunchy slaw and hot tikka pieces, roll tightly, and toast seam-side down for 1 minute!",
         "timerSeconds": 60,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/grilled-tikka-protein-wrap.jpg"
   },
   {
     "id": "oats-peanut-butter-smoothie",
@@ -4410,11 +4369,10 @@ const RECIPES = [
         "title": "Blend All Ingredients",
         "instruction": "Add banana, peanut butter, chilled milk, cocoa/cinnamon, and a few ice cubes. Blend on high for 40 seconds until thick and creamy!",
         "timerSeconds": 40,
-        "visualTag": "blend",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "blend"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/oats-peanut-butter-smoothie.jpg"
   },
   {
     "id": "balanced-moong-dal-khichdi",
@@ -4509,11 +4467,10 @@ const RECIPES = [
         "title": "Pressure Cook Until Soft & Creamy",
         "instruction": "Pour in water, close lid, and pressure cook for 3 whistles (about 10 minutes). Let pressure release naturally and serve warm with curd!",
         "timerSeconds": 600,
-        "visualTag": "boil",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "boil"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/balanced-moong-dal-khichdi.jpg"
   },
   {
     "id": "df-steamed-momos-chutney",
@@ -4604,11 +4561,10 @@ const RECIPES = [
       {
         "title": "Pack Hot & Dispatch",
         "instruction": "Transfer hot steamed momos into a butter-paper-lined ventilated box, sprinkle a pinch of chaat masala if desired, and pack red chutney & mayo in sealed dip cups.",
-        "visualTag": "pack",
-        "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "pack"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-steamed-momos-chutney.jpg"
   },
   {
     "id": "df-kurkure-fried-momos",
@@ -4697,11 +4653,10 @@ const RECIPES = [
       {
         "title": "Dust Seasoning & Pack Crisp",
         "instruction": "Dust piping hot momos with peri-peri / chaat masala and pack immediately in a ventilated box with sealed chutney & mayo cups.",
-        "visualTag": "pack",
-        "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "pack"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-kurkure-fried-momos.jpg"
   },
   {
     "id": "df-loaded-kulhad-pizza",
@@ -4790,11 +4745,10 @@ const RECIPES = [
         "title": "Bake / Air-Fry Until Bubbly",
         "instruction": "Bake in a preheated oven/air-fryer at 190°C (or cover in a heavy kadai) for 6 minutes until cheese melts and bubbles golden. Drizzle melted butter and pack!",
         "timerSeconds": 360,
-        "visualTag": "pack",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "pack"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-loaded-kulhad-pizza.jpg"
   },
   {
     "id": "df-crispy-tawa-bread-pizza",
@@ -4878,11 +4832,10 @@ const RECIPES = [
         "title": "Cover & Melt on Low Tawa",
         "instruction": "Butter the tawa lightly, place topped bread slices on lowest heat, cover with a domed lid, and cook for 4 minutes until bottom is golden crisp and cheese is melty.",
         "timerSeconds": 240,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-crispy-tawa-bread-pizza.jpg"
   },
   {
     "id": "df-street-egg-bread-omelette",
@@ -4960,11 +4913,10 @@ const RECIPES = [
         "title": "Pour, Dip Bread & Fold",
         "instruction": "Melt butter on a hot tawa, pour in beaten eggs, immediately dip both bread slices onto the wet surface, flip them onto the omelette, and cook for 2 minutes. Flip whole, fold edges, and toast 1 minute until golden.",
         "timerSeconds": 180,
-        "visualTag": "grill",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "grill"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-street-egg-bread-omelette.jpg"
   },
   {
     "id": "df-paneer-egg-kathi-roll",
@@ -5054,11 +5006,10 @@ const RECIPES = [
       {
         "title": "Assemble & Roll Tightly",
         "instruction": "Place paratha egg-side up, layer seared paneer, raw onion rings, mint chutney, ketchup, and chaat masala. Roll tightly in butter paper + foil!",
-        "visualTag": "pack",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "pack"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-paneer-egg-kathi-roll.jpg"
   },
   {
     "id": "df-no-bake-tiramisu-cup",
@@ -5135,11 +5086,10 @@ const RECIPES = [
         "title": "Layer Cups, Dust Cocoa & Chill",
         "instruction": "Quickly dip biscuits/sponge in coffee (1 second each so they don’t turn mushy) and layer in cups alternating with cream. Dust generously with cocoa powder and chill at least 30 mins before dispatch!",
         "tip": "Prep cups in batches ahead of rush hour—they stay fresh refrigerated for 48 hours.",
-        "visualTag": "pack",
-        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "pack"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-no-bake-tiramisu-cup.jpg"
   },
   {
     "id": "df-no-bake-cheese-cupcake-jar",
@@ -5216,11 +5166,10 @@ const RECIPES = [
       {
         "title": "Pipe, Top & Chill",
         "instruction": "Spoon or pipe cheesecake mousse over the biscuit base, swirl berry compote or melted Nutella on top, and chill at least 30 minutes before packing!",
-        "visualTag": "pack",
-        "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "pack"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1589302168068-964664d93dc0?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-no-bake-cheese-cupcake-jar.jpg"
   },
   {
     "id": "df-hot-cafe-coffee",
@@ -5281,11 +5230,10 @@ const RECIPES = [
       {
         "title": "Pour Hot Milk & Seal Cup",
         "instruction": "Slowly pour steaming hot milk into the whipped coffee, stir gently to create a thick foam top, dust with cocoa, and seal the double-wall cup tightly!",
-        "visualTag": "mix",
-        "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+        "visualTag": "mix"
       }
     ],
-    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop"
+    "image": "./images/df-hot-cafe-coffee.jpg"
   }
 ];
 

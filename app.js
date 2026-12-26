@@ -588,23 +588,31 @@
   }
 
   window.__gharchefStepImgFallback = (imgEl, tag) => {
+    if (imgEl && imgEl.src) {
+      console.warn('[GharChef] Step image failed to load:', imgEl.src);
+    }
     const wrap = imgEl && imgEl.parentElement;
     if (!wrap) return;
     wrap.innerHTML = getStepSvgCardHTML(tag, wrap.classList.contains('full-step-preview'));
   };
 
-  function renderStepVisualHTML(step, isCompact = false) {
+  function renderStepVisualHTML(step, recipe, stepIdx, isCompact = false) {
     const tag = step.visualTag || 'mix';
-    if (step.image) {
+    const imgSrc = step.image || (recipe && recipe.image);
+    if (imgSrc) {
+      const badgeHTML = !isCompact
+        ? `<span class="step-photo-badge">Step ${stepIdx + 1} • ${step.title}</span>`
+        : '';
       return `
         <img
-          src="${step.image}"
+          src="${imgSrc}"
           alt="${step.title}"
           loading="lazy"
           class="${isCompact ? '' : 'step-visual-img'}"
           onload="this.classList.add('loaded')"
           onerror="window.__gharchefStepImgFallback(this, '${tag}')"
         />
+        ${badgeHTML}
       `;
     }
     return getStepSvgCardHTML(tag, isCompact);
@@ -624,7 +632,7 @@
 
     const thumbHTML = recipe.image
       ? `<span class="recipe-thumb-fallback">${recipe.emoji}</span>
-         <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" class="recipe-thumb-img" onload="this.classList.add('loaded')" onerror="this.remove()" />`
+         <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" class="recipe-thumb-img" onload="this.classList.add('loaded')" onerror="console.warn('[GharChef] Thumbnail failed to load:', this.src); this.remove()" />`
       : `<span class="recipe-thumb-fallback">${recipe.emoji}</span>`;
 
     return `
@@ -1388,7 +1396,7 @@
           <h2 class="step-title">${step.title}</h2>
           <p class="step-instruction">${step.instruction}</p>
           ${step.tip ? `<div class="step-tip"><strong>Chef Tip:</strong> ${step.tip}</div>` : ''}
-          <div class="step-visual-wrap">${renderStepVisualHTML(step, false)}</div>
+          <div class="step-visual-wrap">${renderStepVisualHTML(step, recipe, currentStepIdx, false)}</div>
           ${packingHTML}
         </div>
         ${timerHTML}
@@ -1430,7 +1438,7 @@
             </div>
             <div class="full-step-body">
               <p class="full-step-desc">${s.instruction}</p>
-              <div class="full-step-preview">${renderStepVisualHTML(s, true)}</div>
+              <div class="full-step-preview">${renderStepVisualHTML(s, recipe, idx, true)}</div>
             </div>
           </div>
         `;
