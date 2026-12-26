@@ -1834,3 +1834,122 @@ input {
   margin-bottom: 3px;
   display: block;
 }
+
+/* Recipe Card Thumbnail Photo */
+.recipe-thumb {
+  overflow: hidden;
+  position: relative;
+}
+
+.recipe-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.recipe-thumb-img.loaded {
+  opacity: 1;
+}
+
+.recipe-thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+
+/* Focus Mode Step Visual (16:10) */
+.step-visual-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-top: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border-warm);
+  position: relative;
+  flex-shrink: 0;
+}
+
+.step-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.step-visual-img.loaded {
+  opacity: 1;
+}
+
+.step-svg-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #FFF7EE 0%, #FFE8D6 100%);
+  position: relative;
+}
+
+.step-svg-card svg {
+  width: 58%;
+  max-width: 190px;
+  height: auto;
+}
+
+.step-visual-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(255, 251, 245, 0.92);
+  color: var(--accent-dark);
+  border: 1px solid rgba(226, 88, 34, 0.2);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Full List Step Mini Preview */
+.full-step-body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.full-step-preview {
+  width: 54px;
+  height: 54px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #FFF7EE 0%, #FFE8D6 100%);
+  border: 1px solid var(--border-warm);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.full-step-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.full-step-preview svg {
+  width: 38px;
+  height: 38px;
+}
