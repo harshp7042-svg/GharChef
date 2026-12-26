@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E25822" />
+  <meta name="description" content="GharChef — Mobile-first recipe setup, interactive ingredients checklist, and step-by-step guided cooking companion." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>GharChef — Cooking Companion</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Header -->
+    <header class="app-header" id="mainHeader">
+      <div class="brand">
+        <img src="./icons/icon.svg" alt="GharChef" class="brand-logo" />
+        <div>
+          <h1 class="brand-title">GharChef</h1>
+          <p class="brand-subtitle">Your Home Cooking Companion</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="installPwaBtn" class="btn-install hidden" aria-label="Install GharChef App">
+          <span>+ Install</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Tab Views -->
+    <main class="main-content" id="mainContent">
+      <!-- HOME TAB -->
+      <section id="tab-home" class="tab-view active" aria-label="Discover Recipes">
+        <div class="search-row">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search burgers, paneer, maggi, chai..."
+              autocomplete="off"
+              aria-label="Search recipes"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">&times;</button>
+          </div>
+          <button type="button" id="vegFilterBtn" class="veg-toggle-btn" aria-pressed="false" title="Veg Only">
+            <span class="fssai-dot veg" aria-hidden="true"></span>
+            <span>Veg</span>
+          </button>
+        </div>
+
+        <div class="category-chips" id="categoryChips" role="tablist" aria-label="Recipe categories">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="section-meta">
+          <span id="recipeCountLabel">13 recipes</span>
+        </div>
+
+        <div class="recipe-grid" id="recipeGrid">
+          <!-- Recipe cards rendered here -->
+        </div>
+
+        <div id="emptySearchState" class="empty-state hidden">
+          <div class="empty-emoji">🍽️</div>
+          <h3>No matching dishes found</h3>
+          <p>Try clearing your search or switching categories.</p>
+          <button type="button" id="resetFiltersBtn" class="btn-secondary">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- SAVED TAB -->
+      <section id="tab-saved" class="tab-view" aria-label="Saved Recipes">
+        <div class="tab-heading">
+          <h2>Saved Recipes</h2>
+          <p>Your bookmarked kitchen favorites for quick access.</p>
+        </div>
+        <div class="recipe-grid" id="savedGrid"></div>
+        <div id="emptySavedState" class="empty-state hidden">
+          <div class="empty-emoji">❤️</div>
+          <h3>No saved recipes yet</h3>
+          <p>Tap the heart icon on any dish to bookmark it here.</p>
+        </div>
+      </section>
+
+      <!-- MISSING LIST TAB -->
+      <section id="tab-missing" class="tab-view" aria-label="Missing Ingredients List">
+        <div class="tab-heading row-between">
+          <div>
+            <h2>Missing List</h2>
+            <p>Unchecked items from dishes you're prepping.</p>
+          </div>
+          <button type="button" id="copyAllMissingBtn" class="btn-primary-sm hidden">Copy All</button>
+        </div>
+        <div id="missingListContainer" class="missing-list-container"></div>
+        <div id="emptyMissingState" class="empty-state hidden">
+          <div class="empty-emoji">🛒</div>
+          <h3>Your shopping list is clear</h3>
+          <p>Open any recipe and check off what you already have—missing items will appear here for quick Blinkit/Zepto ordering.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Main Navigation">
+      <button type="button" class="nav-item active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="saved">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <span>Saved</span>
+        <span class="nav-badge hidden" id="savedBadge">0</span>
+      </button>
+      <button type="button" class="nav-item" data-tab="missing">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="1"/>
+          <path d="M9 12h6M9 16h4"/>
+        </svg>
+        <span>Missing List</span>
+        <span class="nav-badge hidden" id="missingBadge">0</span>
+      </button>
+    </nav>
+
+    <!-- RECIPE DETAIL & SETUP VIEW (Overlay Sheet) -->
+    <section id="recipeDetailView" class="overlay-view hidden" aria-label="Recipe Setup">
+      <header class="overlay-header">
+        <button type="button" id="backFromDetailBtn" class="icon-btn" aria-label="Back to recipes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+        </button>
+        <span class="overlay-header-title" id="detailHeaderTitle">Recipe Setup</span>
+        <button type="button" id="detailFavBtn" class="icon-btn fav-btn" aria-label="Toggle favorite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="detail-scroll" id="detailScroll">
+        <!-- Hero Card -->
+        <div class="detail-hero" id="detailHero">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Setup Controls: Servings & Spice Level -->
+        <div class="setup-card">
+          <div class="setup-row">
+            <div>
+              <div class="setup-label">Servings</div>
+              <div class="setup-sub">Quantities scale automatically</div>
+            </div>
+            <div class="stepper" role="group" aria-label="Servings selector">
+              <button type="button" id="servingsDecBtn" class="stepper-btn" aria-label="Decrease servings">−</button>
+              <span id="servingsValue" class="stepper-val">2</span>
+              <button type="button" id="servingsIncBtn" class="stepper-btn" aria-label="Increase servings">+</button>
+            </div>
+          </div>
+
+          <div class="setup-divider hidden" id="spiceDivider"></div>
+
+          <div class="setup-spice hidden" id="spiceControlWrap">
+            <div class="setup-row">
+              <div class="setup-label">Spice Level</div>
+              <div class="spice-pills" id="spicePills" role="radiogroup" aria-label="Spice level">
+                <button type="button" class="spice-pill" data-spice="mild">Mild</button>
+                <button type="button" class="spice-pill active" data-spice="medium">Medium</button>
+                <button type="button" class="spice-pill" data-spice="spicy">Spicy</button>
+              </div>
+            </div>
+            <p class="spice-note" id="spiceNoteText"></p>
+          </div>
+        </div>
+
+        <!-- Interactive Ingredients Checklist -->
+        <div class="ingredients-section">
+          <div class="ingredients-header">
+            <div>
+              <h3>Ingredients</h3>
+              <span class="progress-pill" id="ingredientProgressPill">0 / 0 ready</span>
+            </div>
+            <div class="ingredients-actions">
+              <button type="button" id="resetChecklistBtn" class="btn-text-sm">Reset</button>
+              <button type="button" id="copyMissingBtn" class="btn-outline-sm">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="9" y="9" width="13" height="13" rx="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span>Copy Missing</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="ingredientGroupsContainer" class="ingredient-groups">
+            <!-- Grouped checklist rendered dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Footer CTA -->
+      <div class="detail-footer">
+        <button type="button" id="startCookingBtn" class="btn-primary-lg">
+          <span>Start Guided Cooking</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M5 12h14M13 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP-BY-STEP GUIDED COOKING MODE -->
+    <section id="cookingModeView" class="overlay-view cooking-view hidden" aria-label="Guided Cooking Mode">
+      <header class="cooking-header">
+        <button type="button" id="exitCookingBtn" class="icon-btn" aria-label="Exit cooking mode">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+        <div class="cooking-title-wrap">
+          <span class="cooking-dish-name" id="cookingDishName">Dish</span>
+          <span class="cooking-step-counter" id="cookingStepCounter">Step 1 of 5</span>
+        </div>
+        <button type="button" id="wakeLockBtn" class="wakelock-btn" aria-pressed="false" title="Keep Screen On">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <span id="wakeLockLabel">Screen</span>
+        </button>
+      </header>
+
+      <!-- Progress Bar & Mode Toggle -->
+      <div class="cooking-subbar">
+        <div class="progress-track">
+          <div class="progress-fill" id="cookingProgressFill" style="width: 20%;"></div>
+        </div>
+        <div class="mode-switch" role="tablist" aria-label="Cooking view mode">
+          <button type="button" id="modeFocusBtn" class="mode-btn active" role="tab" aria-selected="true">Focus Mode</button>
+          <button type="button" id="modeListBtn" class="mode-btn" role="tab" aria-selected="false">Full List</button>
+        </div>
+      </div>
+
+      <!-- Active Running Timer Pill (visible if a timer is running on another step) -->
+      <div id="floatingTimerBanner" class="floating-timer hidden">
+        <span id="floatingTimerText">Timer running: 02:45</span>
+        <button type="button" id="floatingTimerJumpBtn" class="btn-text-xs">View</button>
+      </div>
+
+      <!-- Focus Mode Content -->
+      <div id="focusModeContainer" class="focus-mode-container">
+        <div class="step-card" id="focusStepCard">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Full List View Content -->
+      <div id="fullListContainer" class="full-list-container hidden">
+        <!-- All steps rendered dynamically -->
+      </div>
+
+      <!-- Focus Mode Bottom Thumb Controls -->
+      <footer class="cooking-footer" id="cookingFooter">
+        <button type="button" id="prevStepBtn" class="btn-cook-prev">← Previous</button>
+        <button type="button" id="nextStepBtn" class="btn-cook-next">Mark Done & Next →</button>
+      </footer>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./recipes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
