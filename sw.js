@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gharchef-v9.0.0';
+const CACHE_NAME = 'gharchef-v10.0.0';
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
@@ -60,7 +60,23 @@ const ASSETS_TO_CACHE = [
   "./images/street-style-masala-maggi.jpg",
   "./images/veg-cheese-grilled-sandwich.jpg",
   "./images/veg-fried-rice.jpg",
-  "./images/vegetable-rava-upma.jpg"
+  "./images/vegetable-rava-upma.jpg",
+  "./images/actions/assemble-burger.jpg",
+  "./images/actions/blend.jpg",
+  "./images/actions/boil-simmer.jpg",
+  "./images/actions/cheese-melt.jpg",
+  "./images/actions/chill-fridge.jpg",
+  "./images/actions/chopping.jpg",
+  "./images/actions/flip-crispy.jpg",
+  "./images/actions/marinate.jpg",
+  "./images/actions/mixing-bowl.jpg",
+  "./images/actions/packing.jpg",
+  "./images/actions/pan-fry.jpg",
+  "./images/actions/plating.jpg",
+  "./images/actions/shaping-patty.jpg",
+  "./images/actions/steam.jpg",
+  "./images/actions/tadka.jpg",
+  "./images/actions/toasting-bread.jpg"
 ];
 
 self.addEventListener('install', (event) => {
