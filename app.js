@@ -3,6 +3,13 @@
 
   const STORAGE_KEY = 'gharchef_state_v1';
   const CATEGORIES = ['All', 'Burgers', 'Sandwiches', 'Pasta', 'Maggi/Snacks', 'Beverages'];
+  const CATEGORY_EMOJIS = {
+    'Burgers': '🍔',
+    'Sandwiches': '🥪',
+    'Pasta': '🍝',
+    'Maggi/Snacks': '🍜',
+    'Beverages': '☕'
+  };
 
   // Persistent User State
   let state = loadState();
@@ -12,24 +19,35 @@
   let selectedCategory = 'All';
   let searchQuery = '';
   let vegOnly = false;
+  let pantryExpanded = false;
+  let missingViewMode = 'byRecipe'; // 'byRecipe' | 'merged'
   let activeRecipeId = null;
+  let editingRecipeId = null;
 
   // Cooking Mode Ephemeral State
   let currentStepIdx = 0;
   let cookingViewMode = 'focus'; // 'focus' | 'list'
-  let stepTimers = {}; // { [stepIdx]: { total, remaining, running, finished, intervalId } }
+  let stepTimers = {};
   let wakeLockSentinel = null;
   let wakeLockDesired = false;
+  let isSpeaking = false;
   let deferredInstallPrompt = null;
   let toastTimeout = null;
 
   // DOM References
   const $ = (id) => document.getElementById(id);
   const els = {
+    addRecipeBtn: $('addRecipeBtn'),
+    installPwaBtn: $('installPwaBtn'),
     searchInput: $('searchInput'),
     clearSearchBtn: $('clearSearchBtn'),
     vegFilterBtn: $('vegFilterBtn'),
     categoryChips: $('categoryChips'),
+    pantryToggleBtn: $('pantryToggleBtn'),
+    pantryActiveCount: $('pantryActiveCount'),
+    pantryBody: $('pantryBody'),
+    pantryChips: $('pantryChips'),
+    clearPantryBtn: $('clearPantryBtn'),
     recipeCountLabel: $('recipeCountLabel'),
     recipeGrid: $('recipeGrid'),
     emptySearchState: $('emptySearchState'),
@@ -38,15 +56,21 @@
     emptySavedState: $('emptySavedState'),
     savedBadge: $('savedBadge'),
     missingBadge: $('missingBadge'),
+    missingByRecipeBtn: $('missingByRecipeBtn'),
+    missingMergedBtn: $('missingMergedBtn'),
+    missingTopActions: $('missingTopActions'),
+    copyAllMissingBtn: $('copyAllMissingBtn'),
+    whatsappShareBtn: $('whatsappShareBtn'),
+    clearMissingListBtn: $('clearMissingListBtn'),
     missingListContainer: $('missingListContainer'),
     emptyMissingState: $('emptyMissingState'),
-    copyAllMissingBtn: $('copyAllMissingBtn'),
-    installPwaBtn: $('installPwaBtn'),
 
     // Detail View
     recipeDetailView: $('recipeDetailView'),
     backFromDetailBtn: $('backFromDetailBtn'),
     detailHeaderTitle: $('detailHeaderTitle'),
+    editCustomRecipeBtn: $('editCustomRecipeBtn'),
+    deleteCustomRecipeBtn: $('deleteCustomRecipeBtn'),
     detailFavBtn: $('detailFavBtn'),
     detailHero: $('detailHero'),
     servingsDecBtn: $('servingsDecBtn'),
@@ -67,6 +91,8 @@
     exitCookingBtn: $('exitCookingBtn'),
     cookingDishName: $('cookingDishName'),
     cookingStepCounter: $('cookingStepCounter'),
+    readStepBtn: $('readStepBtn'),
+    readStepLabel: $('readStepLabel'),
     wakeLockBtn: $('wakeLockBtn'),
     wakeLockLabel: $('wakeLockLabel'),
     cookingProgressFill: $('cookingProgressFill'),
@@ -82,6 +108,29 @@
     prevStepBtn: $('prevStepBtn'),
     nextStepBtn: $('nextStepBtn'),
 
+    // Swap Modal
+    swapModal: $('swapModal'),
+    closeSwapModalBtn: $('closeSwapModalBtn'),
+    swapModalTitle: $('swapModalTitle'),
+    swapModalSub: $('swapModalSub'),
+    swapModalRatio: $('swapModalRatio'),
+
+    // Custom Recipe Editor
+    recipeEditorModal: $('recipeEditorModal'),
+    closeEditorBtn: $('closeEditorBtn'),
+    editorModalTitle: $('editorModalTitle'),
+    saveRecipeFormBtn: $('saveRecipeFormBtn'),
+    edTitle: $('edTitle'),
+    edCategory: $('edCategory'),
+    edDifficulty: $('edDifficulty'),
+    edPrepTime: $('edPrepTime'),
+    edServings: $('edServings'),
+    edVeg: $('edVeg'),
+    edIngredientsList: $('edIngredientsList'),
+    addEdIngredientBtn: $('addEdIngredientBtn'),
+    edStepsList: $('edStepsList'),
+    addEdStepBtn: $('addEdStepBtn'),
+
     toast: $('toast')
   };
 
@@ -96,38 +145,44 @@
           servingsByRecipe: parsed.servingsByRecipe || {},
           spiceByRecipe: parsed.spiceByRecipe || {},
           checkedIngredients: parsed.checkedIngredients || {},
-          completedSteps: parsed.completedSteps || {}
+          completedSteps: parsed.completedSteps || {},
+          pantryItems: Array.isArray(parsed.pantryItems) ? parsed.pantryItems : [],
+          missingBought: parsed.missingBought || {},
+          customRecipes: Array.isArray(parsed.customRecipes) ? parsed.customRecipes : []
         };
       }
-    } catch (_) {
-      // Ignore storage errors
-    }
+    } catch (_) {}
     return {
       favorites: [],
       servingsByRecipe: {},
       spiceByRecipe: {},
       checkedIngredients: {},
-      completedSteps: {}
+      completedSteps: {},
+      pantryItems: [],
+      missingBought: {},
+      customRecipes: []
     };
   }
 
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch (_) {
-      // Ignore storage errors
-    }
+    } catch (_) {}
   }
 
   // --- Helpers ---
+  function getAllRecipes() {
+    return [...state.customRecipes, ...RECIPES];
+  }
+
   function getRecipe(id) {
-    return RECIPES.find((r) => r.id === id) || null;
+    return getAllRecipes().find((r) => r.id === id) || null;
   }
 
   function getServings(recipe) {
     const val = state.servingsByRecipe[recipe.id];
     if (typeof val === 'number' && val >= 1 && val <= 6) return val;
-    return Math.min(6, Math.max(1, recipe.baseServings));
+    return Math.min(6, Math.max(1, recipe.baseServings || 2));
   }
 
   function getSpiceLevel(recipe) {
@@ -135,9 +190,9 @@
   }
 
   function formatQuantity(qty, unit, ratio, spiceSensitive, spiceLevel) {
-    if (qty === null || qty === undefined) return unit;
+    if (qty === null || qty === undefined || qty === '') return unit || 'to taste';
 
-    let scaled = qty * ratio;
+    let scaled = Number(qty) * ratio;
     if (spiceSensitive) {
       if (spiceLevel === 'mild') scaled *= 0.6;
       else if (spiceLevel === 'spicy') scaled *= 1.5;
@@ -145,25 +200,17 @@
 
     let rounded;
     if (unit === 'g' || unit === 'ml') {
-      if (scaled >= 50) {
-        rounded = Math.round(scaled / 5) * 5;
-      } else {
-        rounded = Math.max(1, Math.round(scaled));
-      }
+      rounded = scaled >= 50 ? Math.round(scaled / 5) * 5 : Math.max(1, Math.round(scaled));
     } else if (unit === 'L') {
       rounded = Math.round(scaled * 4) / 4;
     } else {
-      // Round to nearest 0.5 for spoons/pieces, or 0.25 if < 0.75
-      if (scaled < 0.75) {
-        rounded = Math.max(0.25, Math.round(scaled * 4) / 4);
-      } else {
-        rounded = Math.round(scaled * 2) / 2;
-      }
+      rounded = scaled < 0.75
+        ? Math.max(0.25, Math.round(scaled * 4) / 4)
+        : Math.round(scaled * 2) / 2;
     }
 
-    const numStr = Number.isInteger(rounded) ? String(rounded) : String(rounded);
-    const space = unit === 'g' || unit === 'ml' ? '' : ' ';
-    return `${numStr}${space}${unit}`;
+    const space = unit === 'g' || unit === 'ml' || !unit ? '' : ' ';
+    return `${rounded}${space}${unit || ''}`.trim();
   }
 
   function formatTimeMMSS(totalSeconds) {
@@ -176,9 +223,7 @@
     els.toast.textContent = message;
     els.toast.classList.add('show');
     clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-      els.toast.classList.remove('show');
-    }, 2400);
+    toastTimeout = setTimeout(() => els.toast.classList.remove('show'), 2400);
   }
 
   async function copyToClipboard(text) {
@@ -187,9 +232,7 @@
         await navigator.clipboard.writeText(text);
         return true;
       }
-    } catch (_) {
-      // Fall through to textarea fallback
-    }
+    } catch (_) {}
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.style.position = 'fixed';
@@ -198,13 +241,39 @@
     ta.focus();
     ta.select();
     let ok = false;
-    try {
-      ok = document.execCommand('copy');
-    } catch (_) {
-      ok = false;
-    }
+    try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
     document.body.removeChild(ta);
     return ok;
+  }
+
+  function findSubstitute(ingredientName) {
+    const lower = ingredientName.toLowerCase();
+    return INGREDIENT_SUBSTITUTES.find((entry) =>
+      entry.keywords.some((kw) => lower.includes(kw))
+    ) || null;
+  }
+
+  // --- Pantry Match Logic ---
+  function computePantryMatch(recipe) {
+    if (state.pantryItems.length === 0) return null;
+
+    const allItemNames = recipe.ingredientGroups.flatMap((g) => g.items.map((i) => i.name.toLowerCase()));
+    const requiredStaples = PANTRY_STAPLES.filter((staple) =>
+      allItemNames.some((name) => staple.keywords.some((kw) => name.includes(kw)))
+    );
+
+    if (requiredStaples.length === 0) {
+      return { matched: 0, missing: 0, totalKey: 0 };
+    }
+
+    let matched = 0;
+    let missing = 0;
+    requiredStaples.forEach((staple) => {
+      if (state.pantryItems.includes(staple.id)) matched += 1;
+      else missing += 1;
+    });
+
+    return { matched, missing, totalKey: requiredStaples.length };
   }
 
   // --- Synthesized Web Audio Chime ---
@@ -213,8 +282,7 @@
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-      const notes = [880, 1174.66, 1318.51]; // A5, D6, E6 warm kitchen bell
-      notes.forEach((freq, idx) => {
+      [880, 1174.66, 1318.51].forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -227,9 +295,55 @@
         osc.start(ctx.currentTime + idx * 0.16);
         osc.stop(ctx.currentTime + idx * 0.16 + 0.8);
       });
-    } catch (_) {
-      // Ignore audio errors
+    } catch (_) {}
+  }
+
+  // --- Hands-Free Voice Read-Aloud ---
+  function stopSpeech() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
     }
+    isSpeaking = false;
+    updateReadStepUI();
+  }
+
+  function updateReadStepUI() {
+    els.readStepBtn.classList.toggle('speaking', isSpeaking);
+    els.readStepBtn.setAttribute('aria-pressed', String(isSpeaking));
+    els.readStepLabel.textContent = isSpeaking ? '⏹ Stop' : '🔊 Read Step';
+  }
+
+  function toggleReadStep() {
+    if (!('speechSynthesis' in window)) {
+      showToast('Voice read-aloud is not supported on this browser');
+      return;
+    }
+    if (isSpeaking) {
+      stopSpeech();
+      return;
+    }
+    const recipe = getRecipe(activeRecipeId);
+    if (!recipe) return;
+    const step = recipe.steps[currentStepIdx];
+    if (!step) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(
+      `Step ${currentStepIdx + 1}: ${step.title}. ${step.instruction}`
+    );
+    utterance.rate = 0.96;
+    utterance.onend = () => {
+      isSpeaking = false;
+      updateReadStepUI();
+    };
+    utterance.onerror = () => {
+      isSpeaking = false;
+      updateReadStepUI();
+    };
+
+    isSpeaking = true;
+    updateReadStepUI();
+    window.speechSynthesis.speak(utterance);
   }
 
   // --- Screen Wake Lock ---
@@ -282,7 +396,7 @@
     }
   });
 
-  // --- Home & Saved Rendering ---
+  // --- Home, Pantry & Saved Rendering ---
   function renderCategoryChips() {
     els.categoryChips.innerHTML = CATEGORIES.map((cat) => `
       <button
@@ -295,8 +409,32 @@
     `).join('');
   }
 
-  function createRecipeCardHTML(recipe) {
+  function renderPantryPanel() {
+    const count = state.pantryItems.length;
+    els.pantryActiveCount.textContent = count;
+    els.pantryActiveCount.classList.toggle('hidden', count === 0);
+    els.clearPantryBtn.classList.toggle('hidden', count === 0);
+    els.pantryToggleBtn.setAttribute('aria-expanded', String(pantryExpanded));
+    els.pantryBody.classList.toggle('hidden', !pantryExpanded);
+
+    els.pantryChips.innerHTML = PANTRY_STAPLES.map((s) => {
+      const active = state.pantryItems.includes(s.id);
+      return `<button type="button" class="pantry-chip ${active ? 'active' : ''}" data-pantry-id="${s.id}">${s.label}</button>`;
+    }).join('');
+  }
+
+  function createRecipeCardHTML(recipe, pantryMatch = null) {
     const isSaved = state.favorites.includes(recipe.id);
+    let matchBadgeHTML = '';
+    if (pantryMatch && pantryMatch.matched > 0) {
+      if (pantryMatch.missing === 0) {
+        matchBadgeHTML = `<span class="match-badge ready">Ready to Cook!</span>`;
+      } else {
+        const noun = pantryMatch.missing === 1 ? 'item' : 'items';
+        matchBadgeHTML = `<span class="match-badge partial">Only ${pantryMatch.missing} ${noun} missing</span>`;
+      }
+    }
+
     return `
       <article class="recipe-card" data-recipe-id="${recipe.id}">
         <div class="recipe-thumb" aria-hidden="true">${recipe.emoji}</div>
@@ -304,6 +442,8 @@
           <div class="recipe-card-top">
             <span class="fssai-dot ${recipe.isVeg ? 'veg' : 'nonveg'}" title="${recipe.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
             <span class="type-badge">${recipe.category}</span>
+            ${recipe.isCustom ? '<span class="custom-badge">Custom</span>' : ''}
+            ${matchBadgeHTML}
           </div>
           <h3 class="recipe-title">${recipe.title}</h3>
           <p class="recipe-tagline">${recipe.tagline}</p>
@@ -329,7 +469,7 @@
 
   function renderHomeRecipes() {
     const q = searchQuery.trim().toLowerCase();
-    const filtered = RECIPES.filter((r) => {
+    let list = getAllRecipes().filter((r) => {
       if (selectedCategory !== 'All' && r.category !== selectedCategory) return false;
       if (vegOnly && !r.isVeg) return false;
       if (q) {
@@ -339,32 +479,41 @@
       return true;
     });
 
-    els.recipeCountLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'recipe' : 'recipes'}`;
+    const hasPantry = state.pantryItems.length > 0;
+    let decorated = list.map((r) => ({ recipe: r, match: computePantryMatch(r) }));
 
-    if (filtered.length === 0) {
+    if (hasPantry) {
+      decorated = decorated
+        .filter((d) => d.match && d.match.matched > 0)
+        .sort((a, b) => a.match.missing - b.match.missing || b.match.matched - a.match.matched);
+    }
+
+    els.recipeCountLabel.textContent = `${decorated.length} ${decorated.length === 1 ? 'recipe' : 'recipes'}${hasPantry ? ' matched' : ''}`;
+
+    if (decorated.length === 0) {
       els.recipeGrid.innerHTML = '';
       els.emptySearchState.classList.remove('hidden');
     } else {
       els.emptySearchState.classList.add('hidden');
-      els.recipeGrid.innerHTML = filtered.map(createRecipeCardHTML).join('');
+      els.recipeGrid.innerHTML = decorated.map((d) => createRecipeCardHTML(d.recipe, d.match)).join('');
     }
   }
 
   function renderSavedRecipes() {
-    const saved = RECIPES.filter((r) => state.favorites.includes(r.id));
+    const saved = getAllRecipes().filter((r) => state.favorites.includes(r.id));
     if (saved.length === 0) {
       els.savedGrid.innerHTML = '';
       els.emptySavedState.classList.remove('hidden');
     } else {
       els.emptySavedState.classList.add('hidden');
-      els.savedGrid.innerHTML = saved.map(createRecipeCardHTML).join('');
+      els.savedGrid.innerHTML = saved.map((r) => createRecipeCardHTML(r)).join('');
     }
   }
 
   function getMissingItemsForRecipe(recipe) {
     const checkedMap = state.checkedIngredients[recipe.id] || {};
     const servings = getServings(recipe);
-    const ratio = servings / recipe.baseServings;
+    const ratio = servings / (recipe.baseServings || 2);
     const spice = getSpiceLevel(recipe);
     const missing = [];
     let totalCount = 0;
@@ -377,8 +526,10 @@
           checkedCount += 1;
         } else {
           missing.push({
+            id: item.id,
             name: item.name,
-            qtyText: formatQuantity(item.qty, item.unit, ratio, item.spiceSensitive, spice)
+            qtyText: formatQuantity(item.qty, item.unit, ratio, item.spiceSensitive, spice),
+            key: `${recipe.id}::${item.id}`
           });
         }
       });
@@ -387,9 +538,53 @@
     return { missing, totalCount, checkedCount, servings };
   }
 
+  function buildShareableMissingText(activeRecipes) {
+    if (missingViewMode === 'merged') {
+      const merged = getMergedMissingItems(activeRecipes);
+      return [
+        '🛒 *GharChef Grocery List*:',
+        ...merged.filter((m) => !m.bought).map((m) => `• ${m.name} (${m.quantities.join(' + ')})`)
+      ].join('\n');
+    }
+    return activeRecipes.map(({ recipe, missing, servings }) => {
+      const unbought = missing.filter((m) => !state.missingBought[m.key]);
+      if (unbought.length === 0) return null;
+      return `🛒 *${recipe.title}* (${servings} srv):\n` +
+        unbought.map((m) => `• ${m.name} (${m.qtyText})`).join('\n');
+    }).filter(Boolean).join('\n\n');
+  }
+
+  function getMergedMissingItems(activeRecipes) {
+    const map = new Map();
+    activeRecipes.forEach(({ recipe, missing }) => {
+      missing.forEach((m) => {
+        const norm = m.name.trim().toLowerCase();
+        const isBought = Boolean(state.missingBought[m.key]);
+        if (!map.has(norm)) {
+          map.set(norm, {
+            norm,
+            name: m.name,
+            quantities: [m.qtyText],
+            keys: [m.key],
+            bought: isBought
+          });
+        } else {
+          const entry = map.get(norm);
+          entry.quantities.push(m.qtyText);
+          entry.keys.push(m.key);
+          entry.bought = entry.bought && isBought;
+        }
+      });
+    });
+    return Array.from(map.values());
+  }
+
   function renderMissingListTab() {
+    els.missingByRecipeBtn.classList.toggle('active', missingViewMode === 'byRecipe');
+    els.missingMergedBtn.classList.toggle('active', missingViewMode === 'merged');
+
     const activeRecipes = [];
-    RECIPES.forEach((recipe) => {
+    getAllRecipes().forEach((recipe) => {
       const info = getMissingItemsForRecipe(recipe);
       if (info.checkedCount > 0 && info.missing.length > 0) {
         activeRecipes.push({ recipe, ...info });
@@ -399,10 +594,41 @@
     if (activeRecipes.length === 0) {
       els.missingListContainer.innerHTML = '';
       els.emptyMissingState.classList.remove('hidden');
-      els.copyAllMissingBtn.classList.add('hidden');
+      els.missingTopActions.classList.add('hidden');
+      return;
+    }
+
+    els.emptyMissingState.classList.add('hidden');
+    els.missingTopActions.classList.remove('hidden');
+
+    const shareText = buildShareableMissingText(activeRecipes);
+    els.whatsappShareBtn.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
+    if (missingViewMode === 'merged') {
+      const merged = getMergedMissingItems(activeRecipes);
+      els.missingListContainer.innerHTML = `
+        <div class="missing-recipe-card">
+          <div class="missing-recipe-head">
+            <h3>🧺 Combined Grocery List (${merged.length} items)</h3>
+          </div>
+          <div>
+            ${merged.map((m) => `
+              <div class="missing-check-row ${m.bought ? 'bought' : ''}" data-toggle-bought-keys="${m.keys.join(',')}">
+                <div class="missing-check-left">
+                  <span class="custom-check" style="${m.bought ? 'background:var(--herb);border-color:var(--herb);color:#fff;' : ''}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="opacity:${m.bought ? 1 : 0}">
+                      <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                  </span>
+                  <span class="missing-item-label">${m.name}</span>
+                </div>
+                <span class="missing-qty">${m.quantities.join(' + ')}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
     } else {
-      els.emptyMissingState.classList.add('hidden');
-      els.copyAllMissingBtn.classList.remove('hidden');
       els.missingListContainer.innerHTML = activeRecipes.map(({ recipe, missing, servings }) => `
         <div class="missing-recipe-card">
           <div class="missing-recipe-head">
@@ -412,14 +638,24 @@
               <button type="button" class="btn-text-xs" data-copy-recipe="${recipe.id}">Copy</button>
             </div>
           </div>
-          <ul class="missing-items-ul">
-            ${missing.map((m) => `
-              <li>
-                <span>• ${m.name}</span>
-                <span class="missing-qty">${m.qtyText}</span>
-              </li>
-            `).join('')}
-          </ul>
+          <div>
+            ${missing.map((m) => {
+              const bought = Boolean(state.missingBought[m.key]);
+              return `
+                <div class="missing-check-row ${bought ? 'bought' : ''}" data-toggle-bought-keys="${m.key}">
+                  <div class="missing-check-left">
+                    <span class="custom-check" style="${bought ? 'background:var(--herb);border-color:var(--herb);color:#fff;' : ''}">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="opacity:${bought ? 1 : 0}">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span class="missing-item-label">${m.name}</span>
+                  </div>
+                  <span class="missing-qty">${m.qtyText}</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
         </div>
       `).join('');
     }
@@ -431,7 +667,7 @@
     els.savedBadge.classList.toggle('hidden', favCount === 0);
 
     let missingRecipeCount = 0;
-    RECIPES.forEach((r) => {
+    getAllRecipes().forEach((r) => {
       const info = getMissingItemsForRecipe(r);
       if (info.checkedCount > 0 && info.missing.length > 0) {
         missingRecipeCount += 1;
@@ -455,8 +691,7 @@
     renderHomeRecipes();
     renderSavedRecipes();
     if (activeRecipeId === recipeId) {
-      const isSaved = state.favorites.includes(recipeId);
-      els.detailFavBtn.classList.toggle('saved', isSaved);
+      els.detailFavBtn.classList.toggle('saved', state.favorites.includes(recipeId));
     }
   }
 
@@ -469,6 +704,8 @@
     const isSaved = state.favorites.includes(recipeId);
     els.detailFavBtn.classList.toggle('saved', isSaved);
     els.detailHeaderTitle.textContent = recipe.category;
+    els.editCustomRecipeBtn.classList.toggle('hidden', !recipe.isCustom);
+    els.deleteCustomRecipeBtn.classList.toggle('hidden', !recipe.isCustom);
 
     els.detailHero.innerHTML = `
       <div class="detail-hero-top">
@@ -477,6 +714,7 @@
           <div class="detail-badges">
             <span class="fssai-dot ${recipe.isVeg ? 'veg' : 'nonveg'}"></span>
             <span class="type-badge">${recipe.category}</span>
+            ${recipe.isCustom ? '<span class="custom-badge">Custom</span>' : ''}
           </div>
           <h2 class="detail-title">${recipe.title}</h2>
         </div>
@@ -499,7 +737,7 @@
     if (!recipe) return;
 
     const servings = getServings(recipe);
-    const ratio = servings / recipe.baseServings;
+    const ratio = servings / (recipe.baseServings || 2);
     const spice = getSpiceLevel(recipe);
 
     els.servingsValue.textContent = servings;
@@ -528,6 +766,7 @@
         const isChecked = Boolean(checkedMap[item.id]);
         if (isChecked) checkedCount += 1;
         const qtyStr = formatQuantity(item.qty, item.unit, ratio, item.spiceSensitive, spice);
+        const sub = findSubstitute(item.name);
 
         return `
           <div class="ingredient-item ${isChecked ? 'checked' : ''}" data-item-id="${item.id}" role="checkbox" aria-checked="${isChecked}" tabindex="0">
@@ -537,6 +776,7 @@
               </svg>
             </span>
             <span class="ingredient-name">${item.name}</span>
+            ${sub ? `<button type="button" class="swap-btn" data-swap-name="${item.name}">⇄ Swap</button>` : ''}
             <span class="ingredient-qty">${qtyStr}</span>
           </div>
         `;
@@ -561,11 +801,8 @@
       state.checkedIngredients[activeRecipeId] = {};
     }
     const map = state.checkedIngredients[activeRecipeId];
-    if (map[itemId]) {
-      delete map[itemId];
-    } else {
-      map[itemId] = true;
-    }
+    if (map[itemId]) delete map[itemId];
+    else map[itemId] = true;
     saveState();
     renderSetupAndIngredients();
   }
@@ -586,6 +823,163 @@
     showToast(ok ? `Copied ${missing.length} missing items!` : 'Copy failed');
   }
 
+  // --- Swap Substitute Modal ---
+  function openSwapModal(ingredientName) {
+    const sub = findSubstitute(ingredientName);
+    if (!sub) return;
+    els.swapModalTitle.textContent = ingredientName;
+    els.swapModalSub.textContent = sub.substitute;
+    els.swapModalRatio.textContent = sub.ratio;
+    els.swapModal.classList.remove('hidden');
+  }
+
+  // --- Custom Recipe Editor ---
+  function createEdIngredientRow(name = '', qty = '', unit = '') {
+    const row = document.createElement('div');
+    row.className = 'ed-row';
+    row.innerHTML = `
+      <input type="text" class="ed-ing-name" placeholder="Ingredient name" value="${name.replace(/"/g, '&quot;')}" required />
+      <input type="number" step="any" class="ed-ing-qty" placeholder="Qty" value="${qty !== null && qty !== undefined ? qty : ''}" />
+      <input type="text" class="ed-ing-unit" placeholder="Unit (g/tbsp)" value="${unit.replace(/"/g, '&quot;')}" />
+      <button type="button" class="ed-remove-btn" aria-label="Remove ingredient">&times;</button>
+    `;
+    row.querySelector('.ed-remove-btn').addEventListener('click', () => {
+      if (els.edIngredientsList.children.length > 1) row.remove();
+      else showToast('At least 1 ingredient is required');
+    });
+    return row;
+  }
+
+  function createEdStepRow(title = '', instruction = '', timerMins = '') {
+    const card = document.createElement('div');
+    card.className = 'ed-step-card';
+    card.innerHTML = `
+      <div class="ed-step-top">
+        <input type="text" class="ed-step-title" placeholder="Step title (e.g., Sauté Onions)" value="${title.replace(/"/g, '&quot;')}" required />
+        <input type="number" min="0" max="120" class="ed-step-timer" placeholder="Timer (min)" value="${timerMins}" />
+        <button type="button" class="ed-remove-btn" aria-label="Remove step">&times;</button>
+      </div>
+      <textarea rows="2" class="ed-step-inst" placeholder="Describe this cooking step..." required>${instruction}</textarea>
+    `;
+    card.querySelector('.ed-remove-btn').addEventListener('click', () => {
+      if (els.edStepsList.children.length > 1) card.remove();
+      else showToast('At least 1 step is required');
+    });
+    return card;
+  }
+
+  function openRecipeEditor(recipeToEdit = null) {
+    editingRecipeId = recipeToEdit ? recipeToEdit.id : null;
+    els.editorModalTitle.textContent = recipeToEdit ? 'Edit Custom Recipe' : 'Add Custom Recipe';
+    els.edTitle.value = recipeToEdit ? recipeToEdit.title : '';
+    els.edCategory.value = recipeToEdit ? recipeToEdit.category : 'Burgers';
+    els.edDifficulty.value = recipeToEdit ? recipeToEdit.difficulty : 'Easy';
+    els.edPrepTime.value = recipeToEdit ? recipeToEdit.prepTime : 20;
+    els.edServings.value = recipeToEdit ? recipeToEdit.baseServings : 2;
+    els.edVeg.value = recipeToEdit ? (recipeToEdit.isVeg ? 'veg' : 'nonveg') : 'veg';
+
+    els.edIngredientsList.innerHTML = '';
+    if (recipeToEdit) {
+      recipeToEdit.ingredientGroups.flatMap((g) => g.items).forEach((item) => {
+        els.edIngredientsList.appendChild(createEdIngredientRow(item.name, item.qty, item.unit));
+      });
+    } else {
+      els.edIngredientsList.appendChild(createEdIngredientRow());
+      els.edIngredientsList.appendChild(createEdIngredientRow());
+    }
+
+    els.edStepsList.innerHTML = '';
+    if (recipeToEdit) {
+      recipeToEdit.steps.forEach((s) => {
+        const mins = s.timerSeconds ? Math.round(s.timerSeconds / 60) : '';
+        els.edStepsList.appendChild(createEdStepRow(s.title, s.instruction, mins));
+      });
+    } else {
+      els.edStepsList.appendChild(createEdStepRow());
+    }
+
+    els.recipeEditorModal.classList.remove('hidden');
+  }
+
+  function saveCustomRecipe() {
+    const title = els.edTitle.value.trim();
+    if (!title) {
+      showToast('Please enter a dish title');
+      return;
+    }
+
+    const items = [];
+    els.edIngredientsList.querySelectorAll('.ed-row').forEach((row, idx) => {
+      const name = row.querySelector('.ed-ing-name').value.trim();
+      const rawQty = row.querySelector('.ed-ing-qty').value.trim();
+      const unit = row.querySelector('.ed-ing-unit').value.trim() || 'to taste';
+      if (name) {
+        items.push({
+          id: `cust-ing-${Date.now()}-${idx}`,
+          name,
+          qty: rawQty === '' ? null : Number(rawQty),
+          unit
+        });
+      }
+    });
+
+    if (items.length === 0) {
+      showToast('Add at least 1 ingredient');
+      return;
+    }
+
+    const steps = [];
+    els.edStepsList.querySelectorAll('.ed-step-card').forEach((card) => {
+      const sTitle = card.querySelector('.ed-step-title').value.trim() || `Step ${steps.length + 1}`;
+      const inst = card.querySelector('.ed-step-inst').value.trim();
+      const timerMins = Number(card.querySelector('.ed-step-timer').value);
+      if (inst) {
+        const stepObj = { title: sTitle, instruction: inst };
+        if (timerMins > 0) stepObj.timerSeconds = Math.round(timerMins * 60);
+        steps.push(stepObj);
+      }
+    });
+
+    if (steps.length === 0) {
+      showToast('Add at least 1 cooking step');
+      return;
+    }
+
+    const category = els.edCategory.value;
+    const recipeObj = {
+      id: editingRecipeId || `custom-${Date.now()}`,
+      isCustom: true,
+      title,
+      category,
+      isVeg: els.edVeg.value === 'veg',
+      prepTime: Math.max(1, Number(els.edPrepTime.value) || 20),
+      difficulty: els.edDifficulty.value,
+      emoji: CATEGORY_EMOJIS[category] || '🍽️',
+      tagline: 'Custom home-kitchen recipe saved on your device.',
+      baseServings: Math.min(6, Math.max(1, Number(els.edServings.value) || 2)),
+      hasSpiceToggle: false,
+      ingredientGroups: [{ groupName: 'Ingredients', items }],
+      steps
+    };
+
+    if (editingRecipeId) {
+      const idx = state.customRecipes.findIndex((r) => r.id === editingRecipeId);
+      if (idx !== -1) state.customRecipes[idx] = recipeObj;
+      showToast('Recipe updated!');
+    } else {
+      state.customRecipes.unshift(recipeObj);
+      showToast('Custom recipe added!');
+    }
+
+    saveState();
+    els.recipeEditorModal.classList.add('hidden');
+    renderHomeRecipes();
+    renderSavedRecipes();
+    if (activeRecipeId === recipeObj.id) {
+      openRecipeDetail(recipeObj.id);
+    }
+  }
+
   // --- Guided Cooking Mode ---
   function clearAllTimers() {
     Object.values(stepTimers).forEach((t) => {
@@ -599,6 +993,7 @@
     if (!recipe) return;
 
     clearAllTimers();
+    stopSpeech();
     currentStepIdx = 0;
     cookingViewMode = 'focus';
     els.cookingDishName.textContent = recipe.title;
@@ -608,6 +1003,7 @@
 
   function closeCookingMode() {
     clearAllTimers();
+    stopSpeech();
     if (wakeLockSentinel) {
       wakeLockSentinel.release().catch(() => {});
       wakeLockSentinel = null;
@@ -675,7 +1071,6 @@
   }
 
   function updateTimerDOM() {
-    // Re-render current timer display without tearing down whole card if in focus mode
     const recipe = getRecipe(activeRecipeId);
     if (!recipe) return;
 
@@ -689,13 +1084,10 @@
       }
     }
 
-    // Update list view timer displays if visible
     document.querySelectorAll('.list-timer-display[data-step-idx]').forEach((el) => {
       const idx = Number(el.dataset.stepIdx);
       const timer = stepTimers[idx];
-      if (timer) {
-        el.textContent = formatTimeMMSS(timer.remaining);
-      }
+      if (timer) el.textContent = `⏱ ${formatTimeMMSS(timer.remaining)} ${timer.running ? '(Pause)' : ''}`;
     });
 
     updateFloatingTimerBanner();
@@ -765,13 +1157,11 @@
     const isStepDone = Boolean(completedMap[currentStepIdx]);
 
     els.cookingStepCounter.textContent = `Step ${currentStepIdx + 1} of ${totalSteps}`;
-    const pct = Math.round(((currentStepIdx + 1) / totalSteps) * 100);
-    els.cookingProgressFill.style.width = `${pct}%`;
+    els.cookingProgressFill.style.width = `${Math.round(((currentStepIdx + 1) / totalSteps) * 100)}%`;
 
     els.modeFocusBtn.classList.toggle('active', cookingViewMode === 'focus');
     els.modeListBtn.classList.toggle('active', cookingViewMode === 'list');
-    els.modeFocusBtn.setAttribute('aria-selected', String(cookingViewMode === 'focus'));
-    els.modeListBtn.setAttribute('aria-selected', String(cookingViewMode === 'list'));
+    els.readStepBtn.classList.toggle('hidden', cookingViewMode !== 'focus');
 
     if (cookingViewMode === 'focus') {
       els.focusModeContainer.classList.remove('hidden');
@@ -879,18 +1269,46 @@
       renderHomeRecipes();
     });
 
+    // Pantry Matcher
+    els.pantryToggleBtn.addEventListener('click', () => {
+      pantryExpanded = !pantryExpanded;
+      renderPantryPanel();
+    });
+
+    els.pantryChips.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-pantry-id]');
+      if (!chip) return;
+      const id = chip.dataset.pantryId;
+      const idx = state.pantryItems.indexOf(id);
+      if (idx === -1) state.pantryItems.push(id);
+      else state.pantryItems.splice(idx, 1);
+      saveState();
+      renderPantryPanel();
+      renderHomeRecipes();
+    });
+
+    els.clearPantryBtn.addEventListener('click', () => {
+      state.pantryItems = [];
+      saveState();
+      renderPantryPanel();
+      renderHomeRecipes();
+    });
+
     els.resetFiltersBtn.addEventListener('click', () => {
       searchQuery = '';
       els.searchInput.value = '';
       els.clearSearchBtn.classList.add('hidden');
       selectedCategory = 'All';
       vegOnly = false;
+      state.pantryItems = [];
+      saveState();
       els.vegFilterBtn.classList.remove('active');
       renderCategoryChips();
+      renderPantryPanel();
       renderHomeRecipes();
     });
 
-    // Recipe Card Clicks (Home & Saved)
+    // Recipe Card Clicks
     [els.recipeGrid, els.savedGrid].forEach((grid) => {
       grid.addEventListener('click', (e) => {
         const favBtn = e.target.closest('[data-fav-id]');
@@ -900,13 +1318,21 @@
           return;
         }
         const card = e.target.closest('.recipe-card');
-        if (card) {
-          openRecipeDetail(card.dataset.recipeId);
-        }
+        if (card) openRecipeDetail(card.dataset.recipeId);
       });
     });
 
     // Missing List Tab Actions
+    els.missingByRecipeBtn.addEventListener('click', () => {
+      missingViewMode = 'byRecipe';
+      renderMissingListTab();
+    });
+
+    els.missingMergedBtn.addEventListener('click', () => {
+      missingViewMode = 'merged';
+      renderMissingListTab();
+    });
+
     els.missingListContainer.addEventListener('click', (e) => {
       const openBtn = e.target.closest('[data-open-recipe]');
       if (openBtn) {
@@ -916,23 +1342,43 @@
       const copyBtn = e.target.closest('[data-copy-recipe]');
       if (copyBtn) {
         copyMissingForRecipe(copyBtn.dataset.copyRecipe);
+        return;
+      }
+      const row = e.target.closest('[data-toggle-bought-keys]');
+      if (row) {
+        const keys = row.dataset.toggleBoughtKeys.split(',');
+        const allBought = keys.every((k) => state.missingBought[k]);
+        keys.forEach((k) => {
+          if (allBought) delete state.missingBought[k];
+          else state.missingBought[k] = true;
+        });
+        saveState();
+        renderMissingListTab();
       }
     });
 
     els.copyAllMissingBtn.addEventListener('click', async () => {
-      const sections = [];
-      RECIPES.forEach((recipe) => {
+      const activeRecipes = [];
+      getAllRecipes().forEach((recipe) => {
         const info = getMissingItemsForRecipe(recipe);
         if (info.checkedCount > 0 && info.missing.length > 0) {
-          sections.push(
-            `🛒 ${recipe.title} (${info.servings} srv):\n` +
-            info.missing.map((m) => `• ${m.name} (${m.qtyText})`).join('\n')
-          );
+          activeRecipes.push({ recipe, ...info });
         }
       });
-      if (sections.length === 0) return;
-      const ok = await copyToClipboard(sections.join('\n\n'));
-      showToast(ok ? 'Copied all missing items!' : 'Copy failed');
+      const text = buildShareableMissingText(activeRecipes);
+      if (!text) return;
+      const ok = await copyToClipboard(text);
+      showToast(ok ? 'Copied shopping list!' : 'Copy failed');
+    });
+
+    els.clearMissingListBtn.addEventListener('click', () => {
+      state.checkedIngredients = {};
+      state.missingBought = {};
+      saveState();
+      updateNavBadges();
+      renderMissingListTab();
+      if (activeRecipeId) renderSetupAndIngredients();
+      showToast('Missing list cleared');
     });
 
     // Detail View Controls
@@ -943,6 +1389,29 @@
 
     els.detailFavBtn.addEventListener('click', () => {
       if (activeRecipeId) toggleFavorite(activeRecipeId);
+    });
+
+    els.editCustomRecipeBtn.addEventListener('click', () => {
+      const recipe = getRecipe(activeRecipeId);
+      if (recipe && recipe.isCustom) openRecipeEditor(recipe);
+    });
+
+    els.deleteCustomRecipeBtn.addEventListener('click', () => {
+      const recipe = getRecipe(activeRecipeId);
+      if (!recipe || !recipe.isCustom) return;
+      if (!confirm(`Delete "${recipe.title}"?`)) return;
+
+      state.customRecipes = state.customRecipes.filter((r) => r.id !== recipe.id);
+      state.favorites = state.favorites.filter((id) => id !== recipe.id);
+      delete state.checkedIngredients[recipe.id];
+      saveState();
+      els.recipeDetailView.classList.add('hidden');
+      activeRecipeId = null;
+      updateNavBadges();
+      renderHomeRecipes();
+      renderSavedRecipes();
+      renderMissingListTab();
+      showToast('Custom recipe deleted');
     });
 
     els.servingsDecBtn.addEventListener('click', () => {
@@ -976,6 +1445,12 @@
     });
 
     els.ingredientGroupsContainer.addEventListener('click', (e) => {
+      const swapBtn = e.target.closest('[data-swap-name]');
+      if (swapBtn) {
+        e.stopPropagation();
+        openSwapModal(swapBtn.dataset.swapName);
+        return;
+      }
       const row = e.target.closest('.ingredient-item');
       if (row) toggleIngredientCheck(row.dataset.itemId);
     });
@@ -994,9 +1469,27 @@
 
     els.startCookingBtn.addEventListener('click', openCookingMode);
 
+    // Swap Modal
+    els.closeSwapModalBtn.addEventListener('click', () => els.swapModal.classList.add('hidden'));
+    els.swapModal.addEventListener('click', (e) => {
+      if (e.target === els.swapModal) els.swapModal.classList.add('hidden');
+    });
+
+    // Custom Recipe Editor
+    els.addRecipeBtn.addEventListener('click', () => openRecipeEditor(null));
+    els.closeEditorBtn.addEventListener('click', () => els.recipeEditorModal.classList.add('hidden'));
+    els.addEdIngredientBtn.addEventListener('click', () => {
+      els.edIngredientsList.appendChild(createEdIngredientRow());
+    });
+    els.addEdStepBtn.addEventListener('click', () => {
+      els.edStepsList.appendChild(createEdStepRow());
+    });
+    els.saveRecipeFormBtn.addEventListener('click', saveCustomRecipe);
+
     // Cooking Mode Controls
     els.exitCookingBtn.addEventListener('click', closeCookingMode);
     els.wakeLockBtn.addEventListener('click', toggleWakeLock);
+    els.readStepBtn.addEventListener('click', toggleReadStep);
 
     els.modeFocusBtn.addEventListener('click', () => {
       cookingViewMode = 'focus';
@@ -1004,12 +1497,14 @@
     });
 
     els.modeListBtn.addEventListener('click', () => {
+      stopSpeech();
       cookingViewMode = 'list';
       renderCookingMode();
     });
 
     els.prevStepBtn.addEventListener('click', () => {
       if (currentStepIdx > 0) {
+        stopSpeech();
         currentStepIdx -= 1;
         renderCookingMode();
       }
@@ -1018,6 +1513,7 @@
     els.nextStepBtn.addEventListener('click', () => {
       const recipe = getRecipe(activeRecipeId);
       if (!recipe) return;
+      stopSpeech();
       if (!state.completedSteps[recipe.id]) {
         state.completedSteps[recipe.id] = {};
       }
@@ -1033,7 +1529,6 @@
       }
     });
 
-    // Timer button delegation in Focus & Full List modes
     els.cookingModeView.addEventListener('click', (e) => {
       const timerBtn = e.target.closest('[data-timer-action]');
       if (timerBtn) {
@@ -1066,6 +1561,7 @@
     els.floatingTimerJumpBtn.addEventListener('click', () => {
       const idx = Number(els.floatingTimerJumpBtn.dataset.jumpStep);
       if (!Number.isNaN(idx)) {
+        stopSpeech();
         currentStepIdx = idx;
         cookingViewMode = 'focus';
         renderCookingMode();
@@ -1083,27 +1579,22 @@
       if (!deferredInstallPrompt) return;
       deferredInstallPrompt.prompt();
       const { outcome } = await deferredInstallPrompt.userChoice;
-      if (outcome === 'accepted') {
-        els.installPwaBtn.classList.add('hidden');
-      }
+      if (outcome === 'accepted') els.installPwaBtn.classList.add('hidden');
       deferredInstallPrompt = null;
     });
   }
 
-  // --- Service Worker Registration ---
   function registerServiceWorker() {
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {
-          // SW registration may fail on file:// or non-HTTPS localhost variants
-        });
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
   }
 
-  // --- Init ---
   function init() {
     renderCategoryChips();
+    renderPantryPanel();
     renderHomeRecipes();
     renderSavedRecipes();
     renderMissingListTab();

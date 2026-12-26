@@ -800,3 +800,90 @@ const RECIPES = [
     ]
   }
 ];
+
+/**
+ * Common pantry staples for "What's in My Kitchen?" quick-tap matcher.
+ */
+const PANTRY_STAPLES = [
+  { id: 'potato', label: 'Potato', keywords: ['potato'] },
+  { id: 'paneer', label: 'Paneer', keywords: ['paneer'] },
+  { id: 'eggs', label: 'Eggs', keywords: ['egg'] },
+  { id: 'cheese', label: 'Cheese', keywords: ['cheese', 'mozzarella', 'cheddar', 'parmesan'] },
+  { id: 'bread', label: 'Bread', keywords: ['bread'] },
+  { id: 'buns', label: 'Buns', keywords: ['bun'] },
+  { id: 'onion', label: 'Onion', keywords: ['onion'] },
+  { id: 'tomato', label: 'Tomato', keywords: ['tomato'] },
+  { id: 'maggi', label: 'Maggi', keywords: ['maggi'] },
+  { id: 'pasta', label: 'Pasta', keywords: ['penne', 'pasta', 'fusilli'] },
+  { id: 'chicken', label: 'Chicken', keywords: ['chicken'] },
+  { id: 'milk', label: 'Milk', keywords: ['milk'] },
+  { id: 'corn', label: 'Sweet Corn', keywords: ['corn'] },
+  { id: 'spinach', label: 'Spinach', keywords: ['spinach'] }
+];
+
+/**
+ * Smart Indian home-kitchen ingredient substitutes.
+ * Matched case-insensitively against ingredient names.
+ */
+const INGREDIENT_SUBSTITUTES = [
+  {
+    keywords: ['mayonnaise', 'mayo'],
+    substitute: 'Thick Hung Curd (Chakka Dahi) + Mustard + Pinch of Sugar',
+    ratio: '1:1 (1 tbsp hung curd + 1/4 tsp mustard + pinch of salt & sugar = 1 tbsp mayo)'
+  },
+  {
+    keywords: ['cream cheese', 'cream'],
+    substitute: 'Fresh Ghar ki Malai whisked with a splash of milk',
+    ratio: '1:1 (Use chilled malai gently whisked; avoid over-beating into butter)'
+  },
+  {
+    keywords: ['mozzarella'],
+    substitute: 'Grated Amul Processed Cheese Cube + 1 tsp Milk',
+    ratio: '1:1 (Toss grated cheese with 1 tsp milk for extra melt & stretch)'
+  },
+  {
+    keywords: ['parmesan'],
+    substitute: 'Grated Cheddar / Amul Cheese + Pinch of Roasted Garlic & Salt',
+    ratio: '1:1 (Use slightly less salt elsewhere in the dish)'
+  },
+  {
+    keywords: ['oregano', 'italian herbs'],
+    substitute: 'Crushed Kasuri Methi + Pinch of Ajwain & Black Pepper',
+    ratio: '1:1 (Lightly rub kasuri methi between palms before adding)'
+  },
+  {
+    keywords: ['buttermilk'],
+    substitute: 'Fresh Curd (Dahi) whisked with Water + Lemon Juice',
+    ratio: '100 ml = 3 tbsp curd + 4 tbsp water + 1/2 tsp lemon juice (rest 5 mins)'
+  },
+  {
+    keywords: ['cornflour'],
+    substitute: 'Rice Flour (Chawal ka Atta) or Arrowroot / Maida',
+    ratio: '1:1 for crispy coating; use 1.5x maida if thickening sauces'
+  },
+  {
+    keywords: ['panko', 'breadcrumbs'],
+    substitute: 'Crushed Cornflakes, Rusk Powder, or Roasted Suji',
+    ratio: '1:1 (Pulse cornflakes or toast suji lightly for instant crunch)'
+  },
+  {
+    keywords: ['olive oil'],
+    substitute: 'Neutral Sunflower/Groundnut Oil or Melted Butter',
+    ratio: '1:1 (Butter adds extra richness to pasta sauces)'
+  },
+  {
+    keywords: ['sriracha', 'tandoori sauce'],
+    substitute: 'Red Chilli Sauce + Grated Garlic + Pinch of Sugar & Vinegar',
+    ratio: '1 tbsp = 2 tsp red chilli sauce + 1/4 tsp garlic + few drops vinegar'
+  },
+  {
+    keywords: ['brioche', 'burger bun'],
+    substitute: 'Ladi Pav or Thick Butter-Toasted Bread Slices',
+    ratio: '1 bun = 2 ladi pavs joined or 2 toasted bread slices'
+  },
+  {
+    keywords: ['poha'],
+    substitute: 'Breadcrumbs or 2 tbsp Boiled Mashed Rice',
+    ratio: '1:1 (Acts as a dry binder so aloo tikki stays crisp)'
+  }
+];
