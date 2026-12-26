@@ -2,13 +2,28 @@
   'use strict';
 
   const STORAGE_KEY = 'gharchef_state_v1';
-  const CATEGORIES = ['All', 'Burgers', 'Sandwiches', 'Pasta', 'Maggi/Snacks', 'Beverages'];
+  const CATEGORIES = [
+    'All',
+    'Burgers',
+    'Breakfast',
+    'Street Snacks',
+    'Mains & Rice',
+    'Sandwiches',
+    'Pasta',
+    'Maggi/Snacks',
+    'Beverages',
+    'Drinks & Desserts'
+  ];
   const CATEGORY_EMOJIS = {
     'Burgers': '🍔',
+    'Breakfast': '🥣',
+    'Street Snacks': '🌶️',
+    'Mains & Rice': '🍛',
     'Sandwiches': '🥪',
     'Pasta': '🍝',
     'Maggi/Snacks': '🍜',
-    'Beverages': '☕'
+    'Beverages': '☕',
+    'Drinks & Desserts': '🥭'
   };
 
   // Persistent User State
