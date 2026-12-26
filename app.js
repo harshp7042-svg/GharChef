@@ -145,7 +145,6 @@
     editorModalTitle: $('editorModalTitle'),
     saveRecipeFormBtn: $('saveRecipeFormBtn'),
     edTitle: $('edTitle'),
-    edImage: $('edImage'),
     edCategory: $('edCategory'),
     edDifficulty: $('edDifficulty'),
     edPrepTime: $('edPrepTime'),
@@ -448,176 +447,6 @@
     }).join('');
   }
 
-  // --- Step Visual Illustrations (Offline-Safe SVG Library) ---
-  const STEP_SVGS = {
-    mix: {
-      label: 'Prep & Mix',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <ellipse cx="200" cy="192" rx="95" ry="12" fill="#E3C7AE"/>
-        <path d="M116 116 H284 C284 166 246 190 200 190 C154 190 116 166 116 116 Z" fill="#FFFFFF" stroke="#E25822" stroke-width="6" stroke-linejoin="round"/>
-        <path d="M106 116 H294" stroke="#E25822" stroke-width="8" stroke-linecap="round"/>
-        <path d="M236 44 L196 144" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round"/>
-        <path d="M174 88 Q200 72 226 88" stroke="#F08C00" stroke-width="5" stroke-linecap="round" fill="none"/>
-        <circle cx="156" cy="76" r="8" fill="#E25822"/>
-        <circle cx="258" cy="72" r="7" fill="#2D6A4F"/>
-        <circle cx="192" cy="54" r="6" fill="#F08C00"/>
-      </svg>`
-    },
-    chop: {
-      label: 'Chop & Prep',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <rect x="82" y="114" width="236" height="76" rx="16" fill="#F0C79E" stroke="#C27D48" stroke-width="5"/>
-        <circle cx="106" cy="152" r="8" fill="#FFF7EE" stroke="#C27D48" stroke-width="4"/>
-        <path d="M168 48 L256 106 L238 126 L150 68 Z" fill="#FFFFFF" stroke="#231914" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M148 56 L124 40" stroke="#E25822" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="164" cy="154" r="14" fill="#2D6A4F"/>
-        <circle cx="206" cy="158" r="12" fill="#E25822"/>
-        <circle cx="250" cy="150" r="11" fill="#F08C00"/>
-        <circle cx="282" cy="162" r="9" fill="#2D6A4F"/>
-      </svg>`
-    },
-    fry: {
-      label: 'Pan-Fry & Sear',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="185" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <path d="M88 134 H268 C268 168 236 184 178 184 C120 184 88 168 88 134 Z" fill="#3B2A22" stroke="#231914" stroke-width="5"/>
-        <path d="M268 140 L338 118" stroke="#231914" stroke-width="12" stroke-linecap="round"/>
-        <ellipse cx="178" cy="130" rx="58" ry="15" fill="#F08C00" stroke="#D94E1F" stroke-width="4"/>
-        <path d="M140 94 C132 74 148 64 140 44" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
-        <path d="M178 86 C170 66 186 56 178 36" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
-        <path d="M216 96 C208 76 224 66 216 46" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
-      </svg>`
-    },
-    boil: {
-      label: 'Boil & Simmer',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <rect x="114" y="100" width="172" height="88" rx="20" fill="#FFFFFF" stroke="#E25822" stroke-width="6"/>
-        <path d="M90 120 H114 M286 120 H310" stroke="#E25822" stroke-width="9" stroke-linecap="round"/>
-        <path d="M118 128 H282" stroke="#F08C00" stroke-width="5"/>
-        <circle cx="164" cy="148" r="9" fill="#FFE8D6" stroke="#E25822" stroke-width="3"/>
-        <circle cx="206" cy="160" r="11" fill="#FFE8D6" stroke="#E25822" stroke-width="3"/>
-        <circle cx="242" cy="142" r="7" fill="#FFE8D6" stroke="#E25822" stroke-width="3"/>
-        <path d="M168 78 C160 58 176 48 168 28" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
-        <path d="M214 74 C206 54 222 44 214 24" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
-      </svg>`
-    },
-    grill: {
-      label: 'Toast & Grill',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <rect x="96" y="114" width="208" height="70" rx="18" fill="#F8D29B" stroke="#231914" stroke-width="5"/>
-        <path d="M138 128 L164 170 M188 128 L214 170 M238 128 L264 170" stroke="#C24414" stroke-width="7" stroke-linecap="round"/>
-        <path d="M156 88 Q178 58 200 88 Q222 58 244 88" stroke="#E25822" stroke-width="6" stroke-linecap="round" fill="none"/>
-      </svg>`
-    },
-    steam: {
-      label: 'Steam & Cover',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <path d="M116 140 C116 90 154 64 200 64 C246 64 284 90 284 140 Z" fill="#FFFFFF" stroke="#E25822" stroke-width="6"/>
-        <circle cx="200" cy="50" r="10" fill="#E25822"/>
-        <rect x="100" y="140" width="200" height="46" rx="14" fill="#E25822" opacity="0.22" stroke="#E25822" stroke-width="6"/>
-        <path d="M158 46 C152 32 164 24 158 12" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
-        <path d="M242 46 C236 32 248 24 242 12" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
-      </svg>`
-    },
-    blend: {
-      label: 'Blend Smooth',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <path d="M152 46 H248 L232 150 H168 Z" fill="#FFFFFF" stroke="#231914" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M164 96 H236 L228 146 H172 Z" fill="#F08C00" opacity="0.35"/>
-        <rect x="156" y="152" width="88" height="36" rx="10" fill="#E25822"/>
-        <circle cx="200" cy="170" r="7" fill="#FFF7EE"/>
-        <path d="M174 114 Q200 100 226 114" stroke="#2D6A4F" stroke-width="6" stroke-linecap="round" fill="none"/>
-      </svg>`
-    },
-    assemble: {
-      label: 'Assemble & Serve',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <ellipse cx="200" cy="178" rx="115" ry="22" fill="#FFFFFF" stroke="#E25822" stroke-width="5"/>
-        <path d="M134 142 C134 100 164 78 200 78 C236 78 266 100 266 142 Z" fill="#F08C00"/>
-        <path d="M126 150 H274" stroke="#2D6A4F" stroke-width="10" stroke-linecap="round"/>
-        <path d="M132 164 H268" stroke="#E25822" stroke-width="10" stroke-linecap="round"/>
-        <circle cx="256" cy="78" r="14" fill="#2D6A4F"/>
-      </svg>`
-    },
-    pack: {
-      label: 'Pack & Dispatch',
-      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="250" fill="#FFF7EE"/>
-        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
-        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
-        <rect x="116" y="76" width="168" height="106" rx="16" fill="#FFFFFF" stroke="#E25822" stroke-width="6"/>
-        <path d="M116 104 H284" stroke="#E25822" stroke-width="6"/>
-        <rect x="178" y="76" width="44" height="42" rx="6" fill="#F08C00"/>
-        <path d="M162 52 L200 30 L238 52" stroke="#2D6A4F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>`
-    }
-  };
-
-  function getStepSvgCardHTML(tag, isCompact = false) {
-    const entry = STEP_SVGS[tag] || STEP_SVGS.mix;
-    if (isCompact) return entry.svg;
-    return `
-      <div class="step-svg-card">
-        ${entry.svg}
-        <span class="step-visual-pill">${entry.label}</span>
-      </div>
-    `;
-  }
-
-  window.__gharchefStepImgFallback = (imgEl, tag) => {
-    if (imgEl && imgEl.src) {
-      console.warn('[GharChef] Step image failed to load:', imgEl.src);
-    }
-    const wrap = imgEl && imgEl.parentElement;
-    if (!wrap) return;
-    wrap.innerHTML = getStepSvgCardHTML(tag, wrap.classList.contains('full-step-preview'));
-  };
-
-  function renderStepVisualHTML(step, recipe, stepIdx, isCompact = false) {
-    const tag = step.visualTag || 'mix';
-    const imgSrc = step.image || (recipe && recipe.image);
-    if (imgSrc) {
-      const badgeHTML = !isCompact
-        ? `<span class="step-photo-badge">Step ${stepIdx + 1} • ${step.title}</span>`
-        : '';
-      return `
-        <img
-          src="${imgSrc}"
-          alt="${step.title}"
-          loading="lazy"
-          class="${isCompact ? '' : 'step-visual-img'}"
-          onload="this.classList.add('loaded')"
-          onerror="window.__gharchefStepImgFallback(this, '${tag}')"
-        />
-        ${badgeHTML}
-      `;
-    }
-    return getStepSvgCardHTML(tag, isCompact);
-  }
-
   function createRecipeCardHTML(recipe, pantryMatch = null) {
     const isSaved = state.favorites.includes(recipe.id);
     let matchBadgeHTML = '';
@@ -630,14 +459,9 @@
       }
     }
 
-    const thumbHTML = recipe.image
-      ? `<span class="recipe-thumb-fallback">${recipe.emoji}</span>
-         <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" class="recipe-thumb-img" onload="this.classList.add('loaded')" onerror="console.warn('[GharChef] Thumbnail failed to load:', this.src); this.remove()" />`
-      : `<span class="recipe-thumb-fallback">${recipe.emoji}</span>`;
-
     return `
       <article class="recipe-card" data-recipe-id="${recipe.id}">
-        <div class="recipe-thumb" aria-hidden="true">${thumbHTML}</div>
+        <div class="recipe-thumb" aria-hidden="true">${recipe.emoji}</div>
         <div class="recipe-card-body">
           <div class="recipe-card-top">
             <span class="fssai-dot ${recipe.isVeg ? 'veg' : 'nonveg'}" title="${recipe.isVeg ? 'Vegetarian' : 'Non-Vegetarian'}"></span>
@@ -1078,7 +902,6 @@
     editingRecipeId = recipeToEdit ? recipeToEdit.id : null;
     els.editorModalTitle.textContent = recipeToEdit ? 'Edit Custom Recipe' : 'Add Custom Recipe';
     els.edTitle.value = recipeToEdit ? recipeToEdit.title : '';
-    els.edImage.value = recipeToEdit && recipeToEdit.image ? recipeToEdit.image : '';
     els.edCategory.value = recipeToEdit ? recipeToEdit.category : 'Burgers';
     els.edDifficulty.value = recipeToEdit ? recipeToEdit.difficulty : 'Easy';
     els.edPrepTime.value = recipeToEdit ? recipeToEdit.prepTime : 20;
@@ -1153,12 +976,10 @@
     }
 
     const category = els.edCategory.value;
-    const customImg = els.edImage.value.trim();
     const recipeObj = {
       id: editingRecipeId || `custom-${Date.now()}`,
       isCustom: true,
       title,
-      image: customImg || null,
       category,
       isVeg: els.edVeg.value === 'veg',
       prepTime: Math.max(1, Number(els.edPrepTime.value) || 20),
@@ -1396,7 +1217,6 @@
           <h2 class="step-title">${step.title}</h2>
           <p class="step-instruction">${step.instruction}</p>
           ${step.tip ? `<div class="step-tip"><strong>Chef Tip:</strong> ${step.tip}</div>` : ''}
-          <div class="step-visual-wrap">${renderStepVisualHTML(step, recipe, currentStepIdx, false)}</div>
           ${packingHTML}
         </div>
         ${timerHTML}
@@ -1436,10 +1256,7 @@
               </div>
               ${miniTimer}
             </div>
-            <div class="full-step-body">
-              <p class="full-step-desc">${s.instruction}</p>
-              <div class="full-step-preview">${renderStepVisualHTML(s, recipe, idx, true)}</div>
-            </div>
+            <p class="full-step-desc">${s.instruction}</p>
           </div>
         `;
       }).join('') + packingListHTML;
