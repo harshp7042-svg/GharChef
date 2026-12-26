@@ -452,90 +452,126 @@
   const STEP_SVGS = {
     mix: {
       label: 'Prep & Mix',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M38 52 H142 C142 82 118 98 90 98 C62 98 38 82 38 52 Z" fill="#E25822" opacity="0.16" stroke="#E25822" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M32 52 H148" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
-        <path d="M108 16 L84 68" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="68" cy="36" r="5" fill="#E25822"/>
-        <circle cx="122" cy="34" r="4" fill="#2D6A4F"/>
-        <circle cx="88" cy="24" r="3.5" fill="#F08C00"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <ellipse cx="200" cy="192" rx="95" ry="12" fill="#E3C7AE"/>
+        <path d="M116 116 H284 C284 166 246 190 200 190 C154 190 116 166 116 116 Z" fill="#FFFFFF" stroke="#E25822" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M106 116 H294" stroke="#E25822" stroke-width="8" stroke-linecap="round"/>
+        <path d="M236 44 L196 144" stroke="#2D6A4F" stroke-width="8" stroke-linecap="round"/>
+        <path d="M174 88 Q200 72 226 88" stroke="#F08C00" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <circle cx="156" cy="76" r="8" fill="#E25822"/>
+        <circle cx="258" cy="72" r="7" fill="#2D6A4F"/>
+        <circle cx="192" cy="54" r="6" fill="#F08C00"/>
       </svg>`
     },
     chop: {
       label: 'Chop & Prep',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="26" y="42" width="128" height="48" rx="10" fill="#E25822" opacity="0.15" stroke="#E25822" stroke-width="4"/>
-        <circle cx="42" cy="66" r="5" fill="#FFFBF5" stroke="#E25822" stroke-width="3"/>
-        <path d="M72 20 L122 52 L112 62 L62 30 Z" fill="#FFFFFF" stroke="#231914" stroke-width="3.5" stroke-linejoin="round"/>
-        <circle cx="76" cy="70" r="8" fill="#2D6A4F"/>
-        <circle cx="100" cy="72" r="7" fill="#E25822"/>
-        <circle cx="124" cy="68" r="6" fill="#F08C00"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <rect x="82" y="114" width="236" height="76" rx="16" fill="#F0C79E" stroke="#C27D48" stroke-width="5"/>
+        <circle cx="106" cy="152" r="8" fill="#FFF7EE" stroke="#C27D48" stroke-width="4"/>
+        <path d="M168 48 L256 106 L238 126 L150 68 Z" fill="#FFFFFF" stroke="#231914" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M148 56 L124 40" stroke="#E25822" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="164" cy="154" r="14" fill="#2D6A4F"/>
+        <circle cx="206" cy="158" r="12" fill="#E25822"/>
+        <circle cx="250" cy="150" r="11" fill="#F08C00"/>
+        <circle cx="282" cy="162" r="9" fill="#2D6A4F"/>
       </svg>`
     },
     fry: {
       label: 'Pan-Fry & Sear',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M36 62 H126 C126 78 112 88 81 88 C50 88 36 78 36 62 Z" fill="#E25822" opacity="0.2" stroke="#231914" stroke-width="4"/>
-        <path d="M126 66 L156 54" stroke="#231914" stroke-width="6" stroke-linecap="round"/>
-        <ellipse cx="81" cy="60" rx="26" ry="8" fill="#F08C00"/>
-        <path d="M64 40 C60 30 68 24 64 14" stroke="#E25822" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M84 36 C80 26 88 20 84 10" stroke="#E25822" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M102 42 C98 32 106 26 102 16" stroke="#E25822" stroke-width="3.5" stroke-linecap="round"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="185" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <path d="M88 134 H268 C268 168 236 184 178 184 C120 184 88 168 88 134 Z" fill="#3B2A22" stroke="#231914" stroke-width="5"/>
+        <path d="M268 140 L338 118" stroke="#231914" stroke-width="12" stroke-linecap="round"/>
+        <ellipse cx="178" cy="130" rx="58" ry="15" fill="#F08C00" stroke="#D94E1F" stroke-width="4"/>
+        <path d="M140 94 C132 74 148 64 140 44" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
+        <path d="M178 86 C170 66 186 56 178 36" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
+        <path d="M216 96 C208 76 224 66 216 46" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
       </svg>`
     },
     boil: {
       label: 'Boil & Simmer',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="44" y="44" width="92" height="50" rx="12" fill="#E25822" opacity="0.18" stroke="#E25822" stroke-width="4"/>
-        <path d="M32 54 H44 M136 54 H148" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="72" cy="68" r="5" fill="#FFFFFF" stroke="#E25822" stroke-width="2.5"/>
-        <circle cx="96" cy="76" r="6" fill="#FFFFFF" stroke="#E25822" stroke-width="2.5"/>
-        <circle cx="112" cy="62" r="4" fill="#FFFFFF" stroke="#E25822" stroke-width="2.5"/>
-        <path d="M72 32 C68 22 76 16 72 8" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
-        <path d="M96 30 C92 20 100 14 96 6" stroke="#E25822" stroke-width="3.5" stroke-linecap="round"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <rect x="114" y="100" width="172" height="88" rx="20" fill="#FFFFFF" stroke="#E25822" stroke-width="6"/>
+        <path d="M90 120 H114 M286 120 H310" stroke="#E25822" stroke-width="9" stroke-linecap="round"/>
+        <path d="M118 128 H282" stroke="#F08C00" stroke-width="5"/>
+        <circle cx="164" cy="148" r="9" fill="#FFE8D6" stroke="#E25822" stroke-width="3"/>
+        <circle cx="206" cy="160" r="11" fill="#FFE8D6" stroke="#E25822" stroke-width="3"/>
+        <circle cx="242" cy="142" r="7" fill="#FFE8D6" stroke="#E25822" stroke-width="3"/>
+        <path d="M168 78 C160 58 176 48 168 28" stroke="#2D6A4F" stroke-width="5" stroke-linecap="round"/>
+        <path d="M214 74 C206 54 222 44 214 24" stroke="#E25822" stroke-width="5" stroke-linecap="round"/>
       </svg>`
     },
     grill: {
       label: 'Toast & Grill',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="34" y="50" width="112" height="36" rx="10" fill="#E25822" opacity="0.18" stroke="#231914" stroke-width="4"/>
-        <path d="M56 58 L70 78 M82 58 L96 78 M108 58 L122 78" stroke="#E25822" stroke-width="4" stroke-linecap="round"/>
-        <path d="M70 36 Q80 20 90 36 Q100 20 110 36" stroke="#F08C00" stroke-width="4" stroke-linecap="round" fill="none"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <rect x="96" y="114" width="208" height="70" rx="18" fill="#F8D29B" stroke="#231914" stroke-width="5"/>
+        <path d="M138 128 L164 170 M188 128 L214 170 M238 128 L264 170" stroke="#C24414" stroke-width="7" stroke-linecap="round"/>
+        <path d="M156 88 Q178 58 200 88 Q222 58 244 88" stroke="#E25822" stroke-width="6" stroke-linecap="round" fill="none"/>
       </svg>`
     },
     steam: {
       label: 'Steam & Cover',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M44 64 C44 38 66 26 90 26 C114 26 136 38 136 64 Z" fill="#FFFBF5" stroke="#E25822" stroke-width="4"/>
-        <circle cx="90" cy="18" r="6" fill="#E25822"/>
-        <rect x="36" y="64" width="108" height="24" rx="8" fill="#E25822" opacity="0.2" stroke="#E25822" stroke-width="4"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <path d="M116 140 C116 90 154 64 200 64 C246 64 284 90 284 140 Z" fill="#FFFFFF" stroke="#E25822" stroke-width="6"/>
+        <circle cx="200" cy="50" r="10" fill="#E25822"/>
+        <rect x="100" y="140" width="200" height="46" rx="14" fill="#E25822" opacity="0.22" stroke="#E25822" stroke-width="6"/>
+        <path d="M158 46 C152 32 164 24 158 12" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
+        <path d="M242 46 C236 32 248 24 242 12" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
       </svg>`
     },
     blend: {
       label: 'Blend Smooth',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M64 20 H116 L108 72 H72 Z" fill="#E25822" opacity="0.18" stroke="#231914" stroke-width="4" stroke-linejoin="round"/>
-        <rect x="66" y="74" width="48" height="20" rx="6" fill="#E25822"/>
-        <path d="M76 46 Q90 38 104 46" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="90" cy="84" r="4" fill="#FFFBF5"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <path d="M152 46 H248 L232 150 H168 Z" fill="#FFFFFF" stroke="#231914" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M164 96 H236 L228 146 H172 Z" fill="#F08C00" opacity="0.35"/>
+        <rect x="156" y="152" width="88" height="36" rx="10" fill="#E25822"/>
+        <circle cx="200" cy="170" r="7" fill="#FFF7EE"/>
+        <path d="M174 114 Q200 100 226 114" stroke="#2D6A4F" stroke-width="6" stroke-linecap="round" fill="none"/>
       </svg>`
     },
     assemble: {
       label: 'Assemble & Serve',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="90" cy="78" rx="58" ry="14" fill="#E25822" opacity="0.18" stroke="#E25822" stroke-width="4"/>
-        <path d="M56 64 C56 44 72 34 90 34 C108 34 124 44 124 64 Z" fill="#F08C00"/>
-        <path d="M52 68 H128" stroke="#2D6A4F" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="122" cy="34" r="8" fill="#2D6A4F"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <ellipse cx="200" cy="178" rx="115" ry="22" fill="#FFFFFF" stroke="#E25822" stroke-width="5"/>
+        <path d="M134 142 C134 100 164 78 200 78 C236 78 266 100 266 142 Z" fill="#F08C00"/>
+        <path d="M126 150 H274" stroke="#2D6A4F" stroke-width="10" stroke-linecap="round"/>
+        <path d="M132 164 H268" stroke="#E25822" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="256" cy="78" r="14" fill="#2D6A4F"/>
       </svg>`
     },
     pack: {
       label: 'Pack & Dispatch',
-      svg: `<svg viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="46" y="34" width="88" height="54" rx="10" fill="#E25822" opacity="0.18" stroke="#E25822" stroke-width="4"/>
-        <path d="M46 48 H134" stroke="#E25822" stroke-width="4"/>
-        <rect x="78" y="34" width="24" height="22" rx="4" fill="#F08C00"/>
-        <path d="M72 22 L90 12 L108 22" stroke="#2D6A4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      svg: `<svg viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="400" height="250" fill="#FFF7EE"/>
+        <circle cx="200" cy="120" r="95" fill="#FFE8D6"/>
+        <rect x="0" y="190" width="400" height="60" fill="#F6E5D4"/>
+        <rect x="116" y="76" width="168" height="106" rx="16" fill="#FFFFFF" stroke="#E25822" stroke-width="6"/>
+        <path d="M116 104 H284" stroke="#E25822" stroke-width="6"/>
+        <rect x="178" y="76" width="44" height="42" rx="6" fill="#F08C00"/>
+        <path d="M162 52 L200 30 L238 52" stroke="#2D6A4F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>`
     }
   };
