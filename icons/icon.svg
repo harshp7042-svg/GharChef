@@ -1,19 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F46B27"/>
-      <stop offset="100%" stop-color="#D64113"/>
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#D93814"/>
     </linearGradient>
+    <filter id="drop" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#7A1C06" flood-opacity="0.22"/>
+    </filter>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <!-- Cloche / Chef Dome -->
-  <path d="M120 300 C120 210, 180 155, 256 155 C332 155, 392 210, 392 300 Z" fill="#FFFBF5"/>
-  <circle cx="256" cy="136" r="20" fill="#FFFBF5"/>
-  <rect x="96" y="314" width="320" height="28" rx="14" fill="#FFFBF5"/>
-  <!-- Steam / Aroma -->
-  <path d="M196 112 C188 94, 206 82, 198 64" stroke="#FFE8D6" stroke-width="12" stroke-linecap="round" fill="none"/>
-  <path d="M256 96 C248 78, 266 66, 258 48" stroke="#FFE8D6" stroke-width="12" stroke-linecap="round" fill="none"/>
-  <path d="M316 112 C308 94, 326 82, 318 64" stroke="#FFE8D6" stroke-width="12" stroke-linecap="round" fill="none"/>
-  <!-- Subtle warm smile/plate -->
-  <path d="M150 374 Q256 410 362 374" stroke="#FFE8D6" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <g filter="url(#drop)">
+    <!-- Chef Hat Toque with Steam Cutouts -->
+    <path d="M196 276 L196 244 C166 238 156 208 168 184 C178 165 202 160 218 168 C226 142 252 132 276 140 C298 148 308 168 306 184 C324 178 346 190 348 212 C350 232 336 244 316 246 L316 276 Z" fill="#FFFBF5"/>
+    <!-- Subtle Steam Slits inside Hat -->
+    <path d="M224 264 C222 246 212 232 204 220" stroke="#EA4D1E" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <path d="M256 264 C256 240 272 224 286 208" stroke="#EA4D1E" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <!-- Kadai Rim -->
+    <rect x="156" y="284" width="200" height="16" rx="8" fill="#FFFBF5"/>
+    <!-- Kadai Pot & Handles -->
+    <path d="M168 306 L344 306 C344 358 305 388 256 388 C207 388 168 358 168 306 Z" fill="#FFFBF5"/>
+    <path d="M168 312 C142 308 134 328 152 338 L174 344" stroke="#FFFBF5" stroke-width="11" stroke-linecap="round" fill="none"/>
+    <path d="M344 312 C370 308 378 328 360 338 L338 344" stroke="#FFFBF5" stroke-width="11" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- Fresh Emerald Basil Leaf Accent -->
+  <path d="M322 274 C324 250 342 238 360 240 C358 260 342 274 322 274 Z" fill="#2D6A4F"/>
+  <path d="M325 271 L350 248" stroke="#63A381" stroke-width="3" stroke-linecap="round" fill="none"/>
 </svg>
